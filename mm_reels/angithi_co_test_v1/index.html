@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!-- Angithi CO Test (10 s) — 60fps Paper Cutout & Living-Frame Proof (skill: meanwhile-mayank-style-reels) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120b06; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #120b06; font-family: "Anton", sans-serif; }
+
+/* ---------- scenes + camera ---------- */
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.cam { position: absolute; inset: 0; }
+.bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.ruled { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 40px, rgba(70,45,0,.07) 40px 41px); }
+.pw { position: absolute; filter: drop-shadow(0 22px 26px rgba(0,0,0,.45)) drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.pw img { display: block; width: 100%; height: auto; }
+#traveller { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+
+/* ---------- titles: Anton, x 97, Line 1 92px cream, Line 2 140px gradient + glow ---------- */
+#titles { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+.title { position: absolute; left: 97px; top: 272px; opacity: 0; }
+.l1 { font-size: 92px; letter-spacing: .015em; line-height: .95; color: #FCEEDA; white-space: nowrap;
+      text-shadow: 0 0 18px rgba(255,214,160,.55), 0 2px 6px rgba(0,0,0,.45); }
+.l2-mask { overflow: hidden; padding: 4px 40px 10px 0; margin-right: -40px; }
+.l2 { font-size: 140px; letter-spacing: .03em; line-height: .98; white-space: nowrap; color: transparent; opacity: 0;
+      -webkit-background-clip: text; background-clip: text; }
+.g-pink   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(253,98,114,.55)); }  .g-pink .l2   { background-image: linear-gradient(180deg,#FE949F 12%,#FD6272 88%); }
+.g-peach  { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(253,123,47,.5)); }   .g-peach .l2  { background-image: linear-gradient(180deg,#FEAC70 12%,#FD7B2F 88%); }
+.g-gold   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(252,190,81,.5)); }   .g-gold .l2   { background-image: linear-gradient(180deg,#FDDE99 12%,#FCBE51 88%); }
+.g-cyan   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(113,250,253,.45)); } .g-cyan .l2   { background-image: linear-gradient(180deg,#D4F9F9 12%,#71FAFD 88%); }
+
+/* ---------- tear-split myth paper card (Scene A) ---------- */
+.tear-wrap { position: absolute; left: 230px; top: 1295px; width: 620px; height: 180px; opacity: 0; }
+.tear-half { position: absolute; top: 0; width: 320px; height: 185px; background: #F7EFE0;
+             border-radius: 6px; box-shadow: 0 20px 32px rgba(0,0,0,.45);
+             display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: bold; color: #2b1e12; font-size: 38px;
+             background-image: repeating-linear-gradient(180deg, transparent 0 36px, rgba(40,80,140,.14) 36px 38px); }
+.tear-left  { left: 0; clip-path: polygon(0 0, 95% 0, 100% 24%, 92% 48%, 99% 73%, 93% 100%, 0 100%); padding-right: 16px; }
+.tear-right { right: 0; clip-path: polygon(4% 0, 100% 0, 100% 100%, 3% 100%, 9% 73%, 2% 48%, 10% 24%); padding-left: 16px; color: #C8202F; }
+
+/* ---------- Scene A glowing ember / vapor mist ---------- */
+#glowAura { position: absolute; left: 250px; top: 750px; width: 580px; height: 420px; border-radius: 50%; opacity: 0;
+            background: radial-gradient(closest-side, rgba(255,120,25,.55), rgba(255,80,0,.18), transparent); pointer-events: none; }
+.smoke-wisp { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(235,235,245,.48), rgba(200,205,220,0)); pointer-events: none; }
+
+/* ---------- Scene B exhibit swatch + highlight pill ---------- */
+.pill { position: absolute; padding: 14px 28px; background: #F6EEDC; border: 3px solid #2b1d10; border-radius: 12px;
+        color: #2b1d10; font-family: Georgia, serif; font-size: 32px; font-weight: bold; opacity: 0;
+        box-shadow: 0 16px 28px rgba(0,0,0,.42); }
+.hl-wrap { position: relative; display: inline-block; }
+.hl-ink { position: absolute; left: -6px; right: -6px; top: 4px; bottom: 2px; background: rgba(255,214,10,.55); z-index: 0; border-radius: 4px; }
+.hl-txt { position: relative; z-index: 1; }
+
+/* ---------- Foreground crimson whip banner ---------- */
+#wipeCrimson { position: absolute; inset: -60px -160px; z-index: 75; opacity: 0; pointer-events: none;
+               background: linear-gradient(90deg, transparent 0%, #630816 20%, #8f0f24 55%, #40030b 85%, transparent 100%); }
+
+/* ---------- sparks & orbs ---------- */
+.spark { position: absolute; border-radius: 50%; pointer-events: none; }
+
+/* ---------- top vignette & subtle paper grain (ZERO vertical crease over 3D scenes) ---------- */
+#vig { position: absolute; inset: 0; z-index: 70; pointer-events: none;
+       background: linear-gradient(180deg, rgba(16,8,0,.78) 0%, rgba(16,8,0,.52) 19%, rgba(0,0,0,0) 34%),
+                   radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); }
+#overlay { position: absolute; inset: 0; z-index: 90; pointer-events: none; }
+.grain { position: absolute; inset: 0; background: url("assets/img/grain.png"); opacity: .07; mix-blend-mode: overlay; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+
+<!-- ===== A 0.00–2.10: Mustard Studio — clay brazier drop, staggered coal drop, P1a->P1b glow swap, myth tear & whipBlur ===== -->
+<div id="sA" class="scene">
+  <div class="cam" id="camA">
+    <img class="bg" src="assets/img/B1_mustard_paper.jpg" alt="">
+    <div class="ruled"></div>
+    <div id="glowAura"></div>
+    <div class="pw" id="potA" style="left:230px; top:680px; width:620px;"><img src="assets/img/P1a_angithi_empty.png" alt=""></div>
+    <div class="pw" id="potB" style="left:230px; top:680px; width:620px; opacity:0;"><img src="assets/img/P1b_angithi_glowing.png" alt=""></div>
+    <!-- 6 staggered coal lumps dropping inside grate -->
+    <div class="pw coal" id="coal0" style="left:395px; top:760px; width:108px;"><img src="assets/img/P2_coal_lump.png" alt=""></div>
+    <div class="pw coal" id="coal1" style="left:485px; top:745px; width:112px;"><img src="assets/img/P2_coal_lump.png" alt=""></div>
+    <div class="pw coal" id="coal2" style="left:575px; top:768px; width:105px;"><img src="assets/img/P2_coal_lump.png" alt=""></div>
+    <div class="pw coal" id="coal3" style="left:435px; top:805px; width:116px;"><img src="assets/img/P2_coal_lump.png" alt=""></div>
+    <div class="pw coal" id="coal4" style="left:535px; top:795px; width:108px;"><img src="assets/img/P2_coal_lump.png" alt=""></div>
+    <div class="pw coal" id="coal5" style="left:490px; top:780px; width:114px;"><img src="assets/img/P2_coal_lump.png" alt=""></div>
+    <!-- Subtle smoke wisps rising & clearing off -->
+    <div class="smoke-wisp" id="smk0" style="left:410px; top:560px; width:180px; height:220px; filter:blur(18px);"></div>
+    <div class="smoke-wisp" id="smk1" style="left:490px; top:480px; width:210px; height:250px; filter:blur(22px);"></div>
+    <!-- Tear-split myth card -->
+    <div class="tear-wrap" id="mythCard">
+      <div class="tear-half tear-left" id="cardL">SMOKE GONE</div>
+      <div class="tear-half tear-right" id="cardR">= SAFE? ✗</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== B1 1.90–3.75: Macro glowing coal bed (ember glow + sparks) ===== -->
+<div id="sB_fire" class="scene">
+  <div class="cam" id="camB_fire">
+    <img class="bg" src="assets/img/B2_glowing_coals_world.jpg" alt="">
+    <div id="emberSparks"></div>
+  </div>
+</div>
+
+<!-- ===== B2 3.30–5.55: Corner Peel onto Mustard Exhibit + Rainbow Colour Wheel + NO SMELL pill ===== -->
+<div id="sB_exhibit" class="scene">
+  <div class="cam" id="camB_exhibit">
+    <img class="bg" src="assets/img/B1_mustard_paper.jpg" alt="">
+    <div class="ruled"></div>
+    <!-- Rainbow colour swatch wheel unfolded under CO molecule -->
+    <svg id="rainbowFan" style="position:absolute; left:170px; top:1045px; width:740px; height:400px; overflow:visible;" viewBox="0 0 740 420">
+      <defs><filter id="fanSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity=".35"/></filter></defs>
+      <g filter="url(#fanSh)" transform="translate(370, 360)">
+        <path class="petal" d="M 0 0 L -290 -70 A 300 300 0 0 1 -250 -160 Z" fill="#E63946"/>
+        <path class="petal" d="M 0 0 L -250 -160 A 300 300 0 0 1 -175 -238 Z" fill="#F77F00"/>
+        <path class="petal" d="M 0 0 L -175 -238 A 300 300 0 0 1 -80 -288 Z" fill="#FCBF49"/>
+        <path class="petal" d="M 0 0 L -80 -288 A 300 300 0 0 1 25 -298 Z" fill="#2A9D8F"/>
+        <path class="petal" d="M 0 0 L 25 -298 A 300 300 0 0 1 130 -270 Z" fill="#0077B6"/>
+        <path class="petal" d="M 0 0 L 130 -270 A 300 300 0 0 1 225 -200 Z" fill="#5A189A"/>
+        <path class="petal" d="M 0 0 L 225 -200 A 300 300 0 0 1 290 -70 Z" fill="#9D4EDD"/>
+        <circle cx="0" cy="0" r="24" fill="#d9c6a5" stroke="#5c4228" stroke-width="4"/>
+      </g>
+      <!-- Bold red cross over swatch to signify NO COLOUR -->
+      <path class="draw" id="noColorX1" d="M 270 110 L 470 310" fill="none" stroke="#E3243B" stroke-width="24" stroke-linecap="round"/>
+      <path class="draw" id="noColorX2" d="M 470 110 L 270 310" fill="none" stroke="#E3243B" stroke-width="24" stroke-linecap="round"/>
+    </svg>
+    <div class="pill" id="noSmellPill" style="left:330px; top:1445px;">NO COLOUR &bull; NO SMELL</div>
+  </div>
+</div>
+
+<!-- ===== HERO TRAVELLER: P3 CO molecule launches from fire bed into B2 Exhibit & dives into Bloodstream ===== -->
+<div id="traveller">
+  <div class="pw" id="heroCO" style="left:300px; top:640px; width:460px; opacity:0;">
+    <img src="assets/img/P3_co_molecule.png" alt="">
+  </div>
+</div>
+
+<!-- ===== C 5.30–10.00: Deep Bloodstream — RBC flow + P4 Hemoglobin dock + P3 CO strike + O2 Gauge + Highlight Card ===== -->
+<div id="sC" class="scene">
+  <div class="cam" id="camC"><div class="shake" style="position:absolute; inset:0;">
+    <img class="bg" src="assets/img/B3_bloodstream_world.jpg" alt="">
+    <!-- Depth flowing RBCs -->
+    <div class="pw rbc" id="rbc1" data-depth="0.7" style="left:-40px; top:480px; width:240px; opacity:.85;"><img src="assets/img/P5_red_blood_cell.png" alt=""></div>
+    <div class="pw rbc" id="rbc2" data-depth="0.9" style="left:790px; top:1120px; width:280px; opacity:.88;"><img src="assets/img/P5_red_blood_cell.png" alt=""></div>
+    <div class="pw rbc" id="rbc3" data-depth="0.6" style="left:90px; top:1350px; width:210px; opacity:.75;"><img src="assets/img/P5_red_blood_cell.png" alt=""></div>
+
+    <!-- Ambient crimson bokeh particles -->
+    <div id="bloodSpecs"></div>
+
+    <!-- Hero Hemoglobin Receptor Dock -->
+    <div class="pw" id="hbDock" style="left:210px; top:650px; width:660px; opacity:0;">
+      <img src="assets/img/P4_hemoglobin_dock.png" alt="">
+    </div>
+
+    <!-- 3 O2/Iron spheres knocked away when CO strikes -->
+    <div class="pw" id="ox0" style="left:360px; top:780px; width:130px; opacity:0;"><img src="assets/img/P6_oxygen_orb.png" alt=""></div>
+    <div class="pw" id="ox1" style="left:590px; top:760px; width:120px; opacity:0;"><img src="assets/img/P6_oxygen_orb.png" alt=""></div>
+    <div class="pw" id="ox2" style="left:480px; top:980px; width:125px; opacity:0;"><img src="assets/img/P6_oxygen_orb.png" alt=""></div>
+
+    <!-- Hero CO Slammer inside Scene C so shake() hits cleanly with dock! -->
+    <div class="pw" id="coDock" style="left:395px; top:725px; width:430px; opacity:0;">
+      <img src="assets/img/P3_co_molecule.png" alt="">
+    </div>
+
+    <!-- Bottom-Right Analog Brass O2 Gauge (trembles inside green NORMAL!) -->
+    <svg id="o2Gauge" style="position:absolute; left:675px; top:1205px; width:310px; height:310px; opacity:0; overflow:visible;" viewBox="0 0 240 240">
+      <defs><filter id="gSh" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter></defs>
+      <g filter="url(#gSh)">
+        <circle cx="120" cy="120" r="106" fill="#C49A45" stroke="#6E5118" stroke-width="6"/>
+        <circle cx="120" cy="120" r="92" fill="#F8EED8" stroke="#3B2B17" stroke-width="3"/>
+        <path d="M 48 148 A 76 76 0 0 1 82 56" fill="none" stroke="#E02D3C" stroke-width="18" stroke-linecap="butt"/>
+        <path d="M 86 54 A 76 76 0 0 1 154 54" fill="none" stroke="#F4A261" stroke-width="18"/>
+        <path d="M 158 56 A 76 76 0 0 1 192 148" fill="none" stroke="#2BB673" stroke-width="18"/>
+        <text x="58" y="142" font-family="Anton, sans-serif" font-size="14" fill="#B81D2B">LOW</text>
+        <text x="142" y="142" font-family="Anton, sans-serif" font-size="12.5" fill="#177A48">NORMAL</text>
+        <text x="120" y="176" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="#2A1C10">O2</text>
+        <g id="o2Needle">
+          <polygon points="116,126 124,126 121,48 119,48" fill="#C8202F"/>
+          <circle cx="120" cy="120" r="11" fill="#2A1C10"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Bottom-Left Evidence Citation Pill with Live Highlighter Draw -->
+    <div class="pill" id="proofCard" style="left:86px; top:1265px; width:555px; line-height:1.35;">
+      <div style="font-size:24px; color:#8A2B1E; letter-spacing:.06em; margin-bottom:4px;">TOXICOLOGY &bull; CO AFFINITY</div>
+      <div class="hl-wrap">
+        <span class="hl-ink" id="hlBand"></span>
+        <span class="hl-txt">CO grips 200&times; tighter &mdash; O2 gauge stays "NORMAL"</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<div id="wipeCrimson"></div>
+<div id="vig" data-layout-allow-occlusion></div>
+
+<!-- ===== TITLES (measured with scripts/fit_titles.py — 100% safe top 30%) ===== -->
+<div id="titles">
+  <div class="title" id="T1"><div class="l1">SMOKE GONE</div><div class="l2-glow g-gold"><div class="l2-mask"><div class="l2">= SAFE?</div></div></div></div>
+  <div class="title" id="T2"><div class="l1">NO COLOUR</div><div class="l2-glow g-peach"><div class="l2-mask"><div class="l2">NO SMELL</div></div></div></div>
+  <div class="title" id="T3"><div class="l1">DEADLY GAS</div><div class="l2-glow g-pink"><div class="l2-mask"><div class="l2">CO</div></div></div></div>
+  <div class="title" id="T4"><div class="l1">IN YOUR BLOOD</div><div class="l2-glow g-cyan"><div class="l2-mask"><div class="l2">HEMOGLOBIN</div></div></div></div>
+  <div class="title" id="T5"><div class="l1">200x TIGHTER</div><div class="l2-glow g-pink"><div class="l2-mask"><div class="l2">GRIP</div></div></div></div>
+</div>
+
+<!-- ===== SUBTLE FILM GRAIN OVERLAY (no vertical center crease line over 3D worlds) ===== -->
+<div id="overlay" data-layout-allow-occlusion>
+  <div class="grain"></div>
+</div>
+
+<!-- ===== AUDIO ===== -->
+<audio id="vo"  src="assets/audio/voiceover.mp3"    data-start="0"    data-duration="9.79" data-volume="1.0"></audio>
+<audio id="x01" src="assets/audio/whoosh_soft.mp3"  data-start="0.02" data-duration="0.6"  data-volume="0.16"></audio>
+<audio id="x02" src="assets/audio/metal_click.mp3"  data-start="0.62" data-duration="0.4"  data-volume="0.14"></audio>
+<audio id="x03" src="assets/audio/metal_click.mp3"  data-start="0.78" data-duration="0.4"  data-volume="0.14"></audio>
+<audio id="x04" src="assets/audio/swoosh_light.mp3" data-start="1.65" data-duration="0.6"  data-volume="0.16"></audio>
+<audio id="x05" src="assets/audio/boom_low.mp3"     data-start="2.10" data-duration="0.8"  data-volume="0.18"></audio>
+<audio id="x06" src="assets/audio/metal_click.mp3"  data-start="3.50" data-duration="0.4"  data-volume="0.15"></audio>
+<audio id="x07" src="assets/audio/whoosh_riser.mp3" data-start="5.15" data-duration="0.8"  data-volume="0.15"></audio>
+<audio id="x08" src="assets/audio/riser_clean.mp3"  data-start="5.50" data-media-start="1.3" data-duration="1.2" data-volume="0.15"></audio>
+<audio id="x09" src="assets/audio/boom_impact.mp3"  data-start="6.85" data-duration="0.9"  data-volume="0.22"></audio>
+<audio id="x10" src="assets/audio/ding_bell.mp3"    data-start="7.65" data-duration="0.7"  data-volume="0.13"></audio>
+
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const END = 10;
+
+document.querySelectorAll(".draw").forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.opacity = 0; });
+
+const tl = gsap.timeline({ paused: true });
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* Spawn ambient floating embers in Scene B1 and crimson dust in Scene C */
+const sparksBox = document.getElementById("emberSparks");
+for (let i = 0; i < 18; i++) {
+  const d = document.createElement("div");
+  d.className = "spark";
+  const sz = 5 + Math.floor(rnd() * 8);
+  d.style.cssText = `left:${80 + rnd() * 920}px; top:${1150 + rnd() * 680}px; width:${sz}px; height:${sz}px; background:radial-gradient(circle,#fff3b0,#ff7300 60%,transparent); opacity:0;`;
+  sparksBox.appendChild(d);
+}
+const bSpecs = document.getElementById("bloodSpecs");
+for (let i = 0; i < 16; i++) {
+  const d = document.createElement("div");
+  d.className = "spark";
+  const sz = 8 + Math.floor(rnd() * 14);
+  d.style.cssText = `left:${60 + rnd() * 960}px; top:${400 + rnd() * 1400}px; width:${sz}px; height:${sz}px; background:radial-gradient(circle,rgba(255,190,140,.75),transparent); opacity:0;`;
+  bSpecs.appendChild(d);
+}
+
+/* ---------- Locked MM Helpers + Living-Frame Helpers ---------- */
+function show(sel, t0, t1) { tl.set(sel, { opacity: 1 }, t0); if (t1 != null) tl.set(sel, { opacity: 0 }, t1); }
+function drop(sel, t, rot, dur) {
+  dur = dur || 0.42;
+  tl.fromTo(sel, { y: -2300, rotation: rot }, { y: 0, rotation: 0, duration: dur, ease: "power4.in" }, t);
+  tl.fromTo(sel + " img", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: dur, ease: "power4.in" }, t);
+  tl.fromTo(sel, { scaleY: 0.87, scaleX: 1.06 }, { scaleY: 1, scaleX: 1, duration: 0.14, ease: "power2.out" }, t + dur);
+}
+function draw(sel, t, dur, ease) { tl.set(sel, { opacity: 1 }, t); tl.to(sel, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut" }, t); }
+function title(id, tIn, tL2, tOut) {
+  tl.set(id, { opacity: 1 }, tIn);
+  tl.from(id + " .l1", { opacity: 0, y: 8, duration: 0.18, ease: "power2.out" }, tIn);
+  tl.fromTo(id + " .l2", { yPercent: 140, opacity: 0, filter: "blur(8px)" }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, tL2);
+  if (tOut) tl.to(id, { opacity: 0, duration: 0.12 }, tOut);
+}
+const FOCUS = [540, 1180];
+function camFrame(cam, x, y, s) {
+  const el = document.querySelector(cam), W = el.offsetWidth || 1080, H = el.offsetHeight || 1920;
+  return { x: Math.min(0, Math.max(1080 - W * s, FOCUS[0] - x * s)), y: Math.min(0, Math.max(1920 - H * s, FOCUS[1] - y * s)), scale: s };
+}
+function look(cam, t, x, y, s, dur, ease) {
+  tl.set(cam, { transformOrigin: "0px 0px" }, 0);
+  tl.to(cam, { ...camFrame(cam, x, y, s), duration: dur || 0.001, ease: ease || "power3.inOut" }, t);
+}
+function whipBlur(cam, t, x, y, s, dur) {
+  dur = dur || 0.30;
+  look(cam, t, x, y, s, dur, "power3.inOut");
+  tl.to(cam, { filter: "blur(12px)", duration: dur * 0.45, ease: "power2.in" }, t);
+  tl.to(cam, { filter: "blur(0px)", duration: dur * 0.55, ease: "power2.out" }, t + dur * 0.45);
+}
+function cornerPeel(outSel, inSel, t, dur) {
+  dur = dur || 0.42;
+  tl.set(inSel, { opacity: 1 }, t);
+  tl.fromTo(outSel, { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
+    { clipPath: "polygon(0 0, 0 0, 0 0, 0 0)", duration: dur, ease: "power2.inOut", immediateRender: false }, t);
+  tl.set(outSel, { opacity: 0 }, t + dur + 0.02);
+}
+function tearSplit(lSel, rSel, t, dur) {
+  dur = dur || 0.25;
+  tl.to(lSel, { x: -46, y: 12, rotation: -8, duration: dur, ease: "back.out(1.7)" }, t);
+  tl.to(rSel, { x: 46, y: 16, rotation: 8, duration: dur, ease: "back.out(1.7)" }, t);
+}
+function fgWipe(sel, t, dur) {
+  tl.fromTo(sel, { x: 1250, opacity: 1, filter: "blur(20px)" }, { x: -1250, opacity: 1, filter: "blur(20px)", duration: dur || 0.26, ease: "power1.inOut", immediateRender: false }, t);
+  tl.set(sel, { opacity: 0 }, t + (dur || 0.26));
+}
+function shake(cam, t, px, dur) {
+  const n = 7, d = (dur || 0.26) / n, k = cam + " > .shake";
+  for (let i = 0; i < n; i++) tl.to(k, { x: (rnd() - 0.5) * 2 * px * (1 - i / n), y: (rnd() - 0.5) * 2 * px * (1 - i / n), duration: d, ease: "none" }, t + i * d);
+  tl.to(k, { x: 0, y: 0, duration: d, ease: "power2.out" }, t + n * d);
+}
+function breathe(sel, t0, t1, amt) {
+  const a = amt || 0.02, rep = Math.max(1, Math.floor((t1 - t0) / 0.9));
+  tl.fromTo(sel, { scale: 1 }, { scale: 1 + a, duration: 0.9, repeat: rep, yoyo: true, ease: "sine.inOut", immediateRender: false }, t0);
+}
+function wobbleNeedle(sel, t0, t1, deg, amp) {
+  tl.to(sel, { rotation: deg, duration: 0.50, ease: "elastic.out(1, 0.5)", svgOrigin: "120 120" }, t0);
+  const rep = Math.max(1, Math.floor((t1 - (t0 + 0.5)) / 0.28));
+  tl.to(sel, { rotation: deg + (amp || 3), duration: 0.28, repeat: rep, yoyo: true, ease: "sine.inOut", svgOrigin: "120 120" }, t0 + 0.52);
+}
+function highlightDraw(sel, t, dur) {
+  tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur || 0.50, ease: "power2.out", immediateRender: false }, t);
+}
+
+/* =========================================================================
+   SCENE A (0.00–2.10 s): Angithi drops -> Coals rain -> State B glows -> Tear card -> whipBlur
+   ========================================================================= */
+show("#sA", 0, 2.15);
+tl.set("#camA", { transformOrigin: "0px 0px" }, 0);
+tl.fromTo("#camA", camFrame("#camA", 540, 1120, 1.0), { ...camFrame("#camA", 540, 1080, 1.06), duration: 1.45, ease: "none", immediateRender: false }, 0);
+
+drop("#potA", 0.00, -7, 0.38);
+tl.set("#potB", { y: 0, opacity: 0 }, 0);
+
+/* 6 staggered coal drops (clear title zone before 0.90s L2 punch) */
+document.querySelectorAll(".coal").forEach((c, i) => {
+  const ti = 0.26 + i * 0.06;
+  tl.fromTo(c, { y: -1200, rotation: (i % 2 ? 45 : -45), opacity: 1, transformOrigin: "50% 50%" }, { y: 0, rotation: (i % 2 ? 12 : -12), duration: 0.28, ease: "power3.in" }, ti);
+  tl.to(c, { opacity: 0, duration: 0.14 }, 0.84 + i * 0.02);
+});
+
+/* State A -> aligned State B glow ignite at 0.92 ("jaane") */
+tl.to("#potB", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 0.90);
+tl.fromTo("#glowAura", { scale: 0.4, opacity: 0 }, { scale: 1.05, opacity: 0.9, duration: 0.40, ease: "power2.out", immediateRender: false }, 0.90);
+breathe("#glowAura", 1.30, 2.05, 0.06);
+
+/* Vapor smoke wisps drift up and vanish ("dhuan jaane ke baad") */
+tl.fromTo("#smk0", { y: 80, opacity: 0.75, scale: 0.85 }, { y: -220, opacity: 0, scale: 1.35, duration: 1.25, ease: "power1.out", immediateRender: false }, 0.30);
+tl.fromTo("#smk1", { y: 60, opacity: 0.65, scale: 0.9 }, { y: -280, opacity: 0, scale: 1.45, duration: 1.35, ease: "power1.out", immediateRender: false }, 0.45);
+
+/* Tear-split myth card */
+tl.fromTo("#mythCard", { y: 400, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)", immediateRender: false }, 1.15);
+tearSplit("#cardL", "#cardR", 1.62, 0.24);
+look("#camA", 1.48, 540, 1180, 1.18, 0.40, "expo.out");
+whipBlur("#camA", 1.88, 1200, 1180, 1.24, 0.28);
+
+/* =========================================================================
+   SCENE B1 (1.95–3.75 s) -> CORNER PEEL -> SCENE B2 (3.30–5.55 s)
+   ========================================================================= */
+show("#sB_fire", 1.95, 3.78);
+tl.set("#camB_fire", { transformOrigin: "0px 0px" }, 1.95);
+tl.fromTo("#camB_fire", { ...camFrame("#camB_fire", 540, 1280, 1.05), filter: "blur(10px)" },
+  { ...camFrame("#camB_fire", 540, 1200, 1.16), filter: "blur(0px)", duration: 1.60, ease: "power1.out", immediateRender: false }, 1.95);
+
+/* Ember sparks shoot smoothly upward across fire macro */
+sparksBox.querySelectorAll(".spark").forEach((sp, i) => {
+  const st = 2.00 + (i % 6) * 0.14;
+  tl.fromTo(sp, { y: 0, opacity: 0 }, { y: -480 - rnd() * 320, x: (rnd() - 0.5) * 140, opacity: 0.9, duration: 1.4, ease: "power1.out", immediateRender: false }, st);
+  tl.to(sp, { opacity: 0, duration: 0.35 }, st + 1.05);
+});
+
+/* Hero CO molecule rises up out of hot embers into Traveller Layer */
+tl.set("#heroCO", { opacity: 1 }, 2.25);
+tl.fromTo("#heroCO", { y: 650, scale: 0.22, rotation: -35, filter: "blur(6px)" },
+  { y: 0, scale: 1, rotation: -4, filter: "blur(0px)", duration: 0.90, ease: "expo.out", immediateRender: false }, 2.25);
+
+/* Corner Peel curls away fire macro -> Mustard Exhibit behind same Hero CO */
+cornerPeel("#sB_fire", "#sB_exhibit", 3.25, 0.42);
+show("#sB_exhibit", 3.25, 5.55);
+tl.set("#camB_exhibit", { transformOrigin: "0px 0px" }, 3.25);
+tl.fromTo("#camB_exhibit", camFrame("#camB_exhibit", 540, 1180, 1.0), { ...camFrame("#camB_exhibit", 540, 1080, 1.12), duration: 2.0, ease: "none", immediateRender: false }, 3.25);
+
+/* Hero CO gently hovers alive on Exhibit */
+breathe("#heroCO", 3.25, 5.30, 0.035);
+tl.to("#heroCO", { rotation: 6, duration: 2.0, ease: "sine.inOut" }, 3.25);
+
+/* Rainbow colour swatch fans petals outward & crosses out ("NO COLOUR") */
+document.querySelectorAll(".petal").forEach((pt, i) => {
+  tl.fromTo(pt, { scale: 0, rotation: -60 + i * 10, transformOrigin: "0px 0px" },
+    { scale: 1, rotation: 0, duration: 0.40, ease: "back.out(1.6)", immediateRender: false }, 3.38 + i * 0.04);
+});
+draw("#noColorX1", 3.75, 0.20);
+draw("#noColorX2", 3.92, 0.20);
+tl.fromTo("#noSmellPill", { y: 120, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.30, ease: "back.out(1.7)", immediateRender: false }, 3.95);
+
+/* Exit traveller CO + crimson fgWipe into Bloodstream */
+fgWipe("#wipeCrimson", 5.20, 0.28);
+tl.to("#heroCO", { opacity: 0, scale: 0.8, duration: 0.16 }, 5.25);
+
+/* =========================================================================
+   SCENE C (5.30–10.00 s): Crimson Bloodstream -> Hb Dock -> CO Slam -> Gauge & Highlight
+   ========================================================================= */
+show("#sC", 5.30, null);
+tl.set("#camC", { transformOrigin: "0px 0px" }, 5.30);
+tl.fromTo("#camC", camFrame("#camC", 540, 1180, 1.24), { ...camFrame("#camC", 540, 1140, 1.04), duration: 0.95, ease: "power2.out", immediateRender: false }, 5.30);
+
+/* RBCs float smoothly across vessel depth */
+tl.to("#rbc1", { x: 160, y: 120, rotation: 18, transformOrigin: "50% 50%", duration: 4.5, ease: "sine.inOut" }, 5.35);
+tl.to("#rbc2", { x: -120, y: -90, rotation: -16, transformOrigin: "50% 50%", duration: 4.5, ease: "sine.inOut" }, 5.35);
+tl.to("#rbc3", { x: 140, y: -110, rotation: 22, transformOrigin: "50% 50%", duration: 4.5, ease: "sine.inOut" }, 5.35);
+
+/* Ambient blood bokeh specks */
+bSpecs.querySelectorAll(".spark").forEach((sp, i) => {
+  const st = 5.35 + (i % 5) * 0.2;
+  tl.fromTo(sp, { opacity: 0, y: 0 }, { opacity: 0.75, y: -160 - rnd() * 140, x: (rnd() - 0.5) * 100, duration: 3.6, ease: "sine.inOut", immediateRender: false }, st);
+});
+
+/* Hemoglobin pocket emerges */
+tl.fromTo("#hbDock", { scale: 0.55, y: 240, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.4)", immediateRender: false }, 5.45);
+["#ox0", "#ox1", "#ox2"].forEach((ox, i) => {
+  tl.fromTo(ox, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2)", immediateRender: false }, 5.70 + i * 0.08);
+});
+
+/* CO dives straight into golden pocket ("200 guna") at 6.85 -> Impact Shake + scatter O2! */
+tl.set("#coDock", { opacity: 1 }, 6.45);
+tl.fromTo("#coDock", { x: 520, y: -680, scale: 1.25, rotation: 30, filter: "blur(6px)" },
+  { x: 0, y: 0, scale: 0.82, rotation: -12, filter: "blur(0px)", duration: 0.40, ease: "power4.in", immediateRender: false }, 6.45);
+shake("#camC", 6.85, 16, 0.28);
+look("#camC", 6.82, 540, 1020, 1.26, 0.36, "expo.out");
+
+/* Oxygen orbs violently repelled outward */
+tl.to("#ox0", { x: -340, y: -240, rotation: -90, opacity: 0.25, duration: 0.55, ease: "power3.out" }, 6.86);
+tl.to("#ox1", { x: 350, y: -220, rotation: 95, opacity: 0.25, duration: 0.55, ease: "power3.out" }, 6.86);
+tl.to("#ox2", { x: -240, y: 280, rotation: 75, opacity: 0.25, duration: 0.55, ease: "power3.out" }, 6.86);
+
+/* Keep docked cluster breathing gently + camera steady push to end */
+breathe("#hbDock", 7.15, 10.00, 0.025);
+breathe("#coDock", 7.15, 10.00, 0.025);
+look("#camC", 7.35, 540, 1140, 1.12, 2.65, "none");
+
+/* Brass O2 Gauge slides up lower-right -> needle locks inside green NORMAL + trembles */
+tl.fromTo("#o2Gauge", { y: 360, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.40, ease: "back.out(1.6)", immediateRender: false }, 7.20);
+wobbleNeedle("#o2Needle", 7.30, 10.00, 56, 3.2);
+
+/* Bottom-left evidence proof card + live yellow highlighter swipe */
+tl.fromTo("#proofCard", { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out", immediateRender: false }, 7.75);
+highlightDraw("#hlBand", 8.05, 0.55);
+
+/* =========================================================================
+   ANTON TITLES — synced to voice timestamps
+   ========================================================================= */
+title("#T1", 0.12, 0.88, 1.92);
+title("#T2", 2.15, 2.65, 3.38);
+title("#T3", 3.55, 3.88, 5.18);
+title("#T4", 5.45, 5.80, 6.55);
+title("#T5", 6.68, 6.85, null);
+
+tl.set({}, {}, END);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

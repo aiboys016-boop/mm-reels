@@ -1,0 +1,4 @@
+segment,start_s,end_s,voice_exact,source_or_voice_id,planned_music,planned_sfx,mix_notes,listening_status
+Hook,0.09,1.92,"Angithi ka dhuan jaane ke baad bhi,",hi-IN-MadhurNeural (+15%),Low dark pulse bed (optional / voice clarity test),whoosh_soft (0.02); metal_click (0.55..0.95); swoosh_light (1.92),VO 1.0 + SFX 0.14..0.18,Generated cleanly
+Mechanism,2.19,5.30,"laal koyla bina rang-gandh ki C O gas banata hai,",hi-IN-MadhurNeural (+15%),Low dark pulse bed,boom_low (2.25); metal_click (3.55); whoosh_riser (5.20),VO 1.0 + SFX 0.15,Generated cleanly
+Climax,5.58,8.63,"jo hemoglobin ko 200 guna kas ke pakadti hai.",hi-IN-MadhurNeural (+15%),Low dark pulse -> fade out by 9.8s,riser_clean (5.50 @ 1.3s trim); boom_impact (6.85); ding_bell (8.55),Two-pass loudnorm -14 LUFS final,Generated cleanly
