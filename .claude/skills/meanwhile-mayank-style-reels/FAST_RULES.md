@@ -17,7 +17,8 @@
   - Plates (`9:16`): dark/clean top 30% headroom for titles. Run `python scripts/prep_plate.py --all`.
   - Cutout props: single object on flat grey/contrasting background. Run `python scripts/cutout.py ... --check` (add `--mode color` for pale items).
 
-## 4. 5-Track Motion & Camera (`guides/02-MOTION-CAMERA.md`, `references/camera_to_explain.md`, `motion_vocabulary.md`, `mayank_10m_playbook.md`, `reference_reels.md`)
+## 4. Paper Cutout Animation & 5-Track Motion (`guides/02-MOTION-CAMERA.md`, `references/camera_to_explain.md`, `motion_vocabulary.md`, `mayank_10m_playbook.md`, `reference_reels.md`)
+- **Paper Cutout Animation (NEVER Photo Transitions):** Never build a reel by swapping full-screen baked JPG photos every 2s. Keep **3–5 clean empty worlds** and animate **multiple independent PNG cutouts + State A->B swaps + organic props** acting out the story on screen (approach -> strike/contact -> reaction/transform -> settle, like `snakebite` & `chai_v4`).
 - **Zero static holds (>2s):** Camera (`.cam`) ALWAYS drifts or moves (`look()`), independent of Subject, Hero Prop, Contact (`shake`/squish), and Type Track.
 - **3 Visual Modes:** `Location/Diorama`, `Exhibit Board`, `Mechanism/Diagram`.
 - **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `rack` focus blur, zoom-through. **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**

@@ -12,7 +12,7 @@
 | Type/graphics | separate screen-space entry, hold, exit and accent | readable duration, no accidental camera wobble, mobile safe area |
 | Transition | outgoing direction, overlap/cut, shared anchor, incoming pose | no flash/ghost/double limbs, matched direction/identity |
 
-“Whole image moves” is not a substitute for a hand, snake, coal or other object actually moving. A still can be a deliberate hold; don't invent movement in every scene. Camera moves only when they serve story/attention.
+“Whole image moves” is not a substitute for a hand, snake, coal or other object actually moving. **Paper Cutout Animation (Required):** Do NOT build scenes as a slideshow of full-screen photo transitions; keep fewer clean empty background worlds and animate multiple independent PNG cutouts, State A -> State B swaps, and physical collisions/reactions on top (approach -> contact -> reaction -> settle). A still can be a deliberate hold; don't invent movement in every scene. Camera moves only when they serve story/attention.
 
 ## Actions: start → anticipation → travel → contact → reaction → settle
 
