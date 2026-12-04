@@ -65,7 +65,7 @@ def run_prep_plate(input_img: Path, output_plate: Path, blur: float = 0.0) -> bo
     return ret == 0
 
 
-def run_generate_frame_controls(scenes_csv: Path, tracks_csv: Path, output_csv: Path, fps: int = 30) -> bool:
+def run_generate_frame_controls(scenes_csv: Path, tracks_csv: Path, output_csv: Path, fps: int = 60) -> bool:
     gen_script = SCRIPTS_DIR / "generate_frame_controls.py"
     if not gen_script.exists():
         print(f"[MM Pipeline] Error: {gen_script} missing.")
@@ -146,17 +146,18 @@ def process_project_assets(proj_dir: Path) -> None:
                 continue
             src = images_in / ref
             if kind == "cutout_png" and ref.endswith(".png"):
-                jpg_src = images_in / (ref.rsplit(".", 1)[0] + ".jpg")
+                stem = ref.rsplit(".", 1)[0]
+                cut_src = next((images_in / f"{stem}{ext}" for ext in (".png", ".jpg", ".jpeg", ".webp") if (images_in / f"{stem}{ext}").exists()), None)
                 dst = img_out / ref
-                if jpg_src.exists() and not dst.exists():
-                    run_cutout(jpg_src, dst)
+                if cut_src and not dst.exists():
+                    run_cutout(cut_src, dst)
             elif kind in ("tabletop_plate", "background_plate") and src.exists():
                 dst = img_out / ref
                 if not dst.exists():
                     run_prep_plate(src, dst)
 
 
-def render_mm_video(slug: str, fps: int = 30) -> Path:
+def render_mm_video(slug: str, fps: int = 60) -> Path:
     """Single-render low-heat HyperFrames build + loudnorm (-14 LUFS) + raw cleanup."""
     proj_dir = PROJECTS_DIR / slug
     raw_mp4 = proj_dir / f"{slug}_raw.mp4"
@@ -195,7 +196,7 @@ def main():
     p = argparse.ArgumentParser(description="Meanwhile Mayank (MM) Style Reel Pipeline")
     p.add_argument("--slug", required=True, help="Project folder name under mm_reels/")
     p.add_argument("--voice", default=None, help="Path to voiceover MP3 audio")
-    p.add_argument("--fps", type=int, default=30, help="Framerate (default 30)")
+    p.add_argument("--fps", type=int, default=60, help="Framerate (default 60 cloud / 30 low-heat local)")
     p.add_argument("--render", action="store_true", help="Run check + low-heat render + qc + loudnorm")
     p.add_argument("--qc", action="store_true", help="Run QC audit on existing final export")
     args = p.parse_args()
@@ -216,7 +217,9 @@ def main():
     tracks_csv = proj_dir / "sheets" / "03-motion-tracks.csv"
     controls_csv = proj_dir / "sheets" / "frame-controls.csv"
     if scenes_csv.exists() and tracks_csv.exists():
-        run_generate_frame_controls(scenes_csv, tracks_csv, controls_csv, fps=args.fps)
+        has_tracks = sum(1 for _ in tracks_csv.open(encoding="utf-8")) > 1
+        if has_tracks:
+            run_generate_frame_controls(scenes_csv, tracks_csv, controls_csv, fps=args.fps)
 
     if args.render:
         render_mm_video(args.slug, fps=args.fps)
