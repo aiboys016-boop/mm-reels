@@ -4,15 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "mm_reels/medusa_myth_v1/index.html"
+      - "mm_reels/*/index.html"
   workflow_dispatch:
     inputs:
       reel_dir:
-        description: "Reel folder relative to repo root"
+        description: "Reel folder relative to repo root (e.g. mm_reels/coffee_v1)"
         required: true
-        default: "mm_reels/medusa_myth_v1"
+        default: "mm_reels/demo_v1"
       fps:
-        description: "Render FPS"
+        description: "Render FPS (60 recommended)"
         required: true
         default: "60"
       strict_qc:
@@ -26,24 +26,48 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      REEL_DIR: ${{ inputs.reel_dir || 'mm_reels/medusa_myth_v1' }}
+      INPUT_REEL_DIR: ${{ inputs.reel_dir || '' }}
       FPS: ${{ inputs.fps || '60' }}
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Resolve target reel directory
+        id: target
+        run: |
+          REEL_DIR="$INPUT_REEL_DIR"
+          if [ -z "$REEL_DIR" ]; then
+            CHANGED_HTML="$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'mm_reels/*/index.html' | head -n 1 || true)"
+            if [ -n "$CHANGED_HTML" ]; then
+              REEL_DIR="$(dirname "$CHANGED_HTML")"
+            fi
+          fi
+          if [ -z "$REEL_DIR" ] || [ ! -f "$REEL_DIR/index.html" ]; then
+            echo "No active reel directory with index.html found ($REEL_DIR). Skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "reel_dir=$REEL_DIR" >> "$GITHUB_OUTPUT"
+            echo "Resolved REEL_DIR=$REEL_DIR (FPS=$FPS)"
+          fi
 
       - name: Setup Node.js
+        if: steps.target.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Setup Python
+        if: steps.target.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install FFmpeg, Python numpy, and HyperFrames CLI
+        if: steps.target.outputs.skip != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -52,22 +76,26 @@ jobs:
           hyperframes browser ensure
 
       - name: Pre-flight check
+        if: steps.target.outputs.skip != 'true'
         run: |
-          cd "$REEL_DIR"
+          cd "${{ steps.target.outputs.reel_dir }}"
           hyperframes check
 
       - name: Render video on cloud runner
+        if: steps.target.outputs.skip != 'true'
         run: |
-          cd "$REEL_DIR"
+          cd "${{ steps.target.outputs.reel_dir }}"
           hyperframes render --output raw_render.mp4 --fps "$FPS"
 
       - name: Motion QC gate
-        if: ${{ inputs.strict_qc != false }}
+        if: steps.target.outputs.skip != 'true' && inputs.strict_qc != false
         run: |
-          python .claude/skills/meanwhile-mayank-style-reels/scripts/qc_motion.py "$REEL_DIR/raw_render.mp4"
+          python .claude/skills/meanwhile-mayank-style-reels/scripts/qc_motion.py "${{ steps.target.outputs.reel_dir }}/raw_render.mp4"
 
       - name: Loudness normalize (-14 LUFS) & cleanup
+        if: steps.target.outputs.skip != 'true'
         run: |
+          REEL_DIR="${{ steps.target.outputs.reel_dir }}"
           REEL_NAME="$(basename "$REEL_DIR")"
           cd "$REEL_DIR"
           ffmpeg -y -i raw_render.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11" -c:a aac -b:a 192k "${REEL_NAME}_final.mp4"
@@ -75,8 +103,9 @@ jobs:
           ls -lh "${REEL_NAME}_final.mp4"
 
       - name: Upload final MP4 artifact
+        if: steps.target.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ github.run_number }}-final-reel
-          path: ${{ env.REEL_DIR }}/*_final.mp4
+          path: ${{ steps.target.outputs.reel_dir }}/*_final.mp4
           retention-days: 7

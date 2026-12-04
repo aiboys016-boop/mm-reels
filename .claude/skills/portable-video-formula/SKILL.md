@@ -34,7 +34,8 @@ Use this package for an original video plan, scene CSV, image prompts, motion de
 ## Integration with Repo Engine
 
 This skill provides the planning grammar, 6-sheet CSV templates, `examples/`, `visual-references/`, and `reference-study/`. When building and rendering in this repo:
-- **Execution Engine & Helpers:** `../meanwhile-mayank-style-reels/SKILL.md` (`engine/engine.js`, `templates/starter/`, `assets/library/`, `scripts/init_advanced_reel.py`)
+- **Execution Engine & Helpers:** `../meanwhile-mayank-style-reels/FAST_RULES.md` & `SKILL.md` (`templates/starter/index.html` `whipBlur`/`tearSplit`/`needle`/`fgWipe` helpers, `assets/library/`, `scripts/init_advanced_reel.py`)
+- **Paper Cutout Discipline:** 3–5 empty worlds + >= 70% isolated `#808080`/`#D9D9D9` cutout props + State A/B/C swaps (`60 fps` cloud render, no center `.crease`, no floating 2D SVG rings).
 - **Phone Planning Gem:** `../../gemini-mobile/GEM_INSTRUCTIONS.md`
 - **Master Repo Rules:** `../../AGENTS.md` (single-render `--low-memory-mode` or `.github/workflows/render-reel.yml`, post-upload cleanup)
 

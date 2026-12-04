@@ -35,18 +35,11 @@
 
 ---
 
-## Notebook overlay (always on top) *(m, 4 reels)*
+## Notebook overlay (adaptive — off on 3D worlds)
 
-- **Fold crease at x = 62.5%, not 52%.** A dark band at 61.5–62.1% (664–671 px, black 16% multiply) and a
-  light band right after it at 62.9–63.5% (679–686 px, white 14% screen). Soft-edged, not a hard 2 px line.
-  (Chai demo: hard line at 52%.)
-- **7 punched holes**, x = 4.0% (43 px), y = 15.6%, 27.1%, 38.6%, 50.0%, 61.5%, 72.9%, 84.4%
-  (300, 520, 740, 960, 1180, 1400, 1620 px), diameter ≈ 24 px, colour `rgba(20,12,6,.75)` with a 1 px light
-  rim at the bottom. Visible on every background. (Chai demo: 11 dots, practically invisible.)
-- **Top vignette** `linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%)` and a soft corner falloff.
-- **Paper texture** over everything at 6–10%: fine grain; on the mustard studio also faint horizontal ruled
-  lines (every ~41 px, 3–4% dark; measured period 27.5 px on the 720-wide reels), so the yellow reads as a
-  notebook page, not a flat colour.
+- **NEVER draw a vertical center `.crease` line across 3D scenes** (`bvPhAzbTDfI` / `jrOnNWELZQA`): the starter overlay omits `#crease` by default.
+- **Notebook-board / mustard-paper scenes only (optional):** faint horizontal `.ruled` lines (41 px spacing, ~3–4% dark) and **7 punched holes** (`x = 43 px`, `y = 300, 520, 740, 960, 1180, 1400, 1620 px`, diameter 24 px, `rgba(20,12,6,.75)`).
+- **Top vignette (always on):** `linear-gradient(180deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.22) 22%, rgba(0,0,0,0) 34%)` + paper grain (`6%`) so top-left Anton titles stay punchy over every world without slicing 3D renders with a fold line.
 
 ---
 

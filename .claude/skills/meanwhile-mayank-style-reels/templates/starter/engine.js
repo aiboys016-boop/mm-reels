@@ -1,8 +1,6 @@
 // ============================================================================
-// MEANWHILE MAYANK (MM) REUSABLE MASTER TABLETOP ENGINE (engine.js)
-// Modular, Data-Driven Canvas 2D Architecture for High-Retention Explainers
-// Resolution: 1080x1920 (9:16 Vertical Shorts/Reels) • Deterministic window.render(t)
-// 7-Layer Depth Stacking • Zero Camera Shake • Physics Gravity • Authentic Type
+// MEANWHILE MAYANK (MM) LEGACY TABLETOP CANVAS ENGINE (engine.js — reference only)
+// Primary renderer uses GSAP timeline helpers in index.html (60 fps Paper Cutout)
 // ============================================================================
 
 export class MMReelEngine {
@@ -51,23 +49,7 @@ export class MMReelEngine {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Central Vertical Paper Crease Line
-    const creaseX = W / 2 + 10;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(40, 20, 0, 0.22)';
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.moveTo(creaseX - 1.5, 0);
-    ctx.lineTo(creaseX - 1.5, H);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(255, 235, 190, 0.20)';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(creaseX + 1.5, 0);
-    ctx.lineTo(creaseX + 1.5, H);
-    ctx.stroke();
-    ctx.restore();
+    // Subtle ruled/grain surface only (center fold crease omitted over 3D renders)
 
     // Notebook Binder Margin & 10 Punch Holes along Left Margin
     ctx.save();

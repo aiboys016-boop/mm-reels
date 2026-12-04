@@ -2,7 +2,7 @@
 
 ## Intake and beats
 
-Record the user's exact script, audience, language, outcome and requested deliverable. Determine target duration, format/aspect, fps and voice when needed; ask only for consequential gaps. If proposing e.g. a 9:16 / 30-fps draft, label it an assumption, not a rule. If the user asks only for planning, do not claim to have made images/video/voice. Verify important factual claims or mark them pending, particularly medical/safety material.
+Record the user's exact script, audience, language, outcome and requested deliverable. Determine target duration, format/aspect, fps and voice when needed; ask only for consequential gaps. If proposing a 9:16 / **60-fps** cloud target (or 30-fps low-heat local draft), label it an assumption, not a rule. If the user asks only for planning, do not claim to have made images/video/voice. Verify important factual claims or mark them pending, particularly medical/safety material.
 
 Break at **changes of story meaning or necessary shot/action**, not at arbitrary equal sentence lengths. Hook, context, misconception, hero object, mechanism, result and callback are available functions, not mandatory sections. Keep voice natural and fit timing to speech; with no final audio, all voice timing is provisional. A scene may span several seconds, and multiple scene IDs can appear inside one second.
 
