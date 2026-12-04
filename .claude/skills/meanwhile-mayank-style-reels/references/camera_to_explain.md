@@ -21,6 +21,7 @@ the camera move.
 | **A hit, a shock, a lock** ("lock kar deta hai!", "bam") | **Short shake** on the impact frame | `shake(cam, t, 10, 0.25)` (6–14 px, ≤ 0.3 s) | padlock closes → shake + metal click |
 | **Look at this detail, ignore the rest** | **Focus pull**: the set blurs, the subject stays sharp | `rack(bgSelector, t, 6)` then `rack(bgSelector, t2, 0)` | everything soft except the source card |
 | **Depth / a real world** (a room, a table) | **Parallax**: near layers move more than far ones | `depth(scene, t, dx, dy, dur)` with `data-depth` on layers (0.6 far … 1.3 near) | slow pan across a kitchen counter, cup in front moves faster |
+| **Same-room whip travel** ("unke kamre mein...") | **Directional blur pan** inside one big set | `whipBlur(cam, t, x, y, s, 0.34)` (10 px blur mid-travel, zero hard cut) | bed pillow -> vertical blur across quilt -> angithi on floor |
 | **Calm ending / recap** | **Slow pull back**, settling to the wide shot | `look(cam, t, 540, 1240, 1.0, 1.5, "power2.inOut")` | last line: the whole thali + the chai, side by side |
 
 The always-on **drift** (`drift(cam, t0, t1, x, y)`, 1.00 → 1.05 at one point, ease `none`) runs under all of these.
