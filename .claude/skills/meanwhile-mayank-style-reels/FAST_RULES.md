@@ -23,9 +23,9 @@
 
 ## 4. Paper Cutout Animation & 5-Track Motion (`guides/02-MOTION-CAMERA.md`, `references/camera_to_explain.md`, `motion_vocabulary.md`, `mayank_10m_playbook.md`, `reference_reels.md`)
 - **Paper Cutout Animation (NEVER Photo Transitions):** Never build a reel by swapping full-screen baked JPG photos every 2s. Keep **3–5 clean empty worlds** and animate **multiple independent PNG cutouts + State A->B swaps + organic props** acting out the story on screen (approach -> strike/contact -> reaction/transform -> settle, like `snakebite` & `chai_v4`).
-- **Zero static holds (>2s):** Camera (`.cam`) ALWAYS drifts or moves (`look()`), independent of Subject, Hero Prop, Contact (`shake`/squish), and Type Track.
-- **3 Visual Modes:** `Location/Diorama`, `Exhibit Board`, `Mechanism/Diagram`.
-- **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `whipBlur()`, `cornerPeel()`, `tearSplit()`, `needle()`, `stepFlip()`, `rack()` focus blur, zoom-through (see `references/mayank_10m_playbook.md` §8–§9). **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**
+- **Zero static holds (>2s):** Camera (`.cam`) ALWAYS drifts or moves (`look()`), PLUS add continuous Living-Frame micro-motion (`breathe()`, `heartbeat()`, `wobbleNeedle()`, embers/dust, window sky tint shifts) alongside independent Subject, Hero Prop, Contact (`shake`), `highlightDraw()`, and Type tracks.
+- **3 Visual Modes:** `Location/Diorama` (panoramic wide room travel), `Exhibit Board` (horizontal multi-sheet slide), `Mechanism/Diagram` (live blood/synapse traffic).
+- **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `whipBlur()`, `cornerPeel()`, `tearSplit()`, `needle()`/`wobbleNeedle()`, `stepFlip()`, `highlightDraw()`, `rack()` focus blur, zoom-through (see `references/mayank_10m_playbook.md` §8–§10). **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**
 - **Motion target:** `qc_motion.py` PASS (`median/2s >= 6.0`, aim `>= 9.5`; `still <= 5%`, aim `0%`).
 
 ## 5. Titles, Worlds & Audio (`references/titles_overlay_worlds.md`, `sound_and_music.md`)

@@ -76,4 +76,23 @@ Comparing **all 3 real channel videos side-by-side** (`bvPhAzbTDfI` 131 s CO Inc
    - **Rubber Stamp + Book Brass Padlock (`RECORD CLOSED`):** Open green *Book of Records* gets slammed by a brown stamp (`LONGEST TIME AWAKE`), closes, and locks shut with a red strap + brass padlock.
    - **Glowing Village Constellation & Bookend Loop:** Night hillside houses connect sequentially via a dashed luminous line (genetic link), ending with overhead spinning ceiling fan tilting straight back into the exact opening **POV bed + curtains** frame.
 
+---
+
+## 10. Real-Time Playback Secrets: "Living Frame" Micro-Motion (Watched Frame-by-Frame in `.mp4`)
+
+Static contact sheets hide the micro-animations that make all 3 channel videos feel 100% alive even when no cut happens:
+
+1. **Zero Dead Frames (Always-On Secondary Life):** Every scene has at least 1 continuous sub-layer loop running across its entire duration:
+   - **Chest / Object Breathing (`breathe()`):** Sleeping bodies, bellows, and curtains breathe/sway softly (`1–2% scaleY` or `±3 px` sine cycle, zero distracting bounce).
+   - **Window / Ember / Light Drift:** Night sky behind windowpanes smoothly shifts to sunrise dawn (`color/opacity` crossfade); coals ember-flicker + smoke wisps curl up continuously; bokeh light specks rise softly through macroscopic bloodstream/neuron worlds.
+   - **Live Needle Jitter & Organ Pulse (`wobbleNeedle()`, `heartbeat()`):** Analog `O2` gauge needles don't lock rigid — they settle with elastic overshoot and continuously tremble `±2–3°`; biological hearts pump in true double-beat `lub-dub` intervals synced to ECG path draws.
+   - **Particle Traffic:** Blood cells, oxygen pairs (`cyan`), and `CO` tokens (`black-red`) flow along artery/synapse curves continuously rather than freezing after arrival.
+2. **Connected Panoramic Staging (`Horizontal Poster / Room Pan`):**
+   - Adjacent shots are laid out on a wide contiguous canvas (e.g., `Father -> Brazier -> Boy` or `Street -> Thermometer -> Locked Latch`, or side-by-side Mustard/Teal/Dark-Grey exhibit boards in `jrOnNWELZQA`).
+   - `.cam` pans continuously with short directional motion blur (`whipBlur()`), so the viewer feels the camera physically travelling across one real tabletop studio instead of jumping between disconnected slides.
+3. **Interactive Hand + Tool Reveals (Real-Time Proof):**
+   - **Highlighter Swipe (`highlightDraw()`):** Pen/highlighter travels left-to-right painting translucent yellow ink over the cited line on paper studies (AIIMS / Univ. of Minnesota) simultaneously as paper stacks pile up.
+   - **Live Handwriting + 3D Notebook Flip:** Strokes write sequentially (`stroke-dashoffset`) while spiral pages actually turn (`rotateY`).
+   - **Multi-Layer Physical Transformation:** Hand slides iron bolt open (`translateX`), brass pot tilts -> liquid stream fills -> steam puffs rise -> red coals quench into grey ash (`State A -> State B` wet texture + vapor overlay).
+
 

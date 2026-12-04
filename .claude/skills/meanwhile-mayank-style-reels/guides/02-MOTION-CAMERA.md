@@ -49,3 +49,11 @@ For numeric tracks used by the included tool, `u = (frame - start) / (end_exclus
 > Shot [ID] lasts [START–END] at [FPS]. Show [SUBJECT/PROP] beginning [POSE/POSITION]. From [TIME] move [INDEPENDENT PART] along [PATH] with [EASING/WEIGHT] toward [TARGET]. At [TIME] make [CONTACT], then [REACTION/FOLLOW-THROUGH], finishing at [FINAL POSE] and holding [DURATION]. Camera separately [START → END/TARGET or HOLD]. Secondary [EFFECTS]; editable caption [ENTRY/HOLD/EXIT]; sound [CUE]. Transition [ANCHOR/DIRECTION] into [NEXT SHOT STATE]. Preserve [IDENTITY/AXIS]. No random whole-frame shake, unplanned intersections or duplicate objects.
 
 This is a plan; actual movement requires a capable video/animation/compositing or 3D tool and assets. If the user's chosen tool cannot control these tracks separately, say so and use an available approximation only with that limitation disclosed.
+
+---
+
+## Living Frame Micro-Motion Checklist (60 FPS Channel Standard)
+
+- **Always add continuous secondary life inside every shot:** even when primary cutouts finish landing, keep subtle `breathe()` body/curtain motion, `wobbleNeedle()` analog tremble, `heartbeat()` lub-dub pulses, ember glow flicker, floating dust specks, or sky night-to-dawn lighting shifts running across the full beat.
+- **Stage connected worlds side-by-side when traversing a room or exhibit:** pan horizontally across panoramic rooms or multi-panel boards (`whipBlur()`) instead of hard cuts whenever cause -> effect happens in one place.
+- **Reveal evidence dynamically (`highlightDraw()`, live pen strokes, `cornerPeel()`, scorch holes, water pour + steam + ash swap)** rather than popping finished annotated screenshots onto screen.
