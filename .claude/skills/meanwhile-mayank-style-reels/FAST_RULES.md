@@ -2,9 +2,13 @@
 
 > Read THIS ONE file for fast execution. Deep docs stay linked below — open them only when needed.
 
-## 1. Intake & Script (`references/start_questions.md`, `references/script_writing.md`)
-- Ask once (if missing): topic, target length (`30/45/60/90s`), language, trusted fact/source, voiceover/music.
-- Spoken script: `~2.5 words/sec`, short punchy lines, Hinglish/English voiceover: **Hook (pain/curiosity) -> Pivot -> Mechanism (1 visual beat / 2s) -> Proof -> Payoff -> CTA**.
+## 1. Intake & Script (`references/script_writing.md`, `references/mayank_10m_playbook.md`)
+- Ask once (if missing): topic, target length (`45/60/95/120s`), language, trusted fact/source, voiceover/music.
+- **3 Channel Script Archetypes (`~2.8 words/sec`, `95–130s` default ~270–375 Hinglish words; or proportional `45–60s`):**
+  1. `True Incident`: Cold Shock -> Exact Date/Place -> Debunk False Belief -> Micro Mechanism (`200x`) -> Institutional Stat + Case 2 -> Protocol -> Share CTA (`bvPhAzbTDfI`).
+  2. `Myth-Buster`: Contrarian Question + Early Follow Lock -> Scientific Definition -> Study Cause -> Verdict (`NAHI`) -> Scarier Rumor + CDC Distinction -> Kitchen Fix + Verdict (`jrOnNWELZQA`).
+  3. `Experiment + Delayed Mechanism`: Extreme Question -> Case + Open Loop -> **Mechanism Science BEFORE Payoff** -> Escalating Day Timeline -> Twist + Proof -> Bookend Loop CTA (`FtrB5p258k0`).
+- **Visual-First Rule:** Every sentence MUST name a concrete prop, counter, organ, date, or cited authority (no pure philosophy).
 
 ## 2. Scaffold & 6 Sheets (`guides/03-SCRIPT-TO-CSV.md`, `../portable-video-formula/examples/`)
 - Run `python .claude/skills/meanwhile-mayank-style-reels/scripts/init_advanced_reel.py mm_reels/<topic>_v1 <seconds>`.
@@ -21,7 +25,7 @@
 - **Paper Cutout Animation (NEVER Photo Transitions):** Never build a reel by swapping full-screen baked JPG photos every 2s. Keep **3–5 clean empty worlds** and animate **multiple independent PNG cutouts + State A->B swaps + organic props** acting out the story on screen (approach -> strike/contact -> reaction/transform -> settle, like `snakebite` & `chai_v4`).
 - **Zero static holds (>2s):** Camera (`.cam`) ALWAYS drifts or moves (`look()`), independent of Subject, Hero Prop, Contact (`shake`/squish), and Type Track.
 - **3 Visual Modes:** `Location/Diorama`, `Exhibit Board`, `Mechanism/Diagram`.
-- **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `whipBlur()` connected room travel, `tearSplit()` card rip, `needle()` gauges, `rack()` focus blur, zoom-through (see `references/mayank_10m_playbook.md` §8). **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**
+- **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `whipBlur()`, `cornerPeel()`, `tearSplit()`, `needle()`, `stepFlip()`, `rack()` focus blur, zoom-through (see `references/mayank_10m_playbook.md` §8–§9). **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**
 - **Motion target:** `qc_motion.py` PASS (`median/2s >= 6.0`, aim `>= 9.5`; `still <= 5%`, aim `0%`).
 
 ## 5. Titles, Worlds & Audio (`references/titles_overlay_worlds.md`, `sound_and_music.md`)

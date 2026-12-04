@@ -52,7 +52,28 @@ Pure execution rules for building high-motion (`median/2s >= 9.5`, `0%` still) t
 - **Ragged Paper Card Tearing (`tearSplit`):** Duplicate a card into `.tear-l` and `.tear-r` with matching jagged `clip-path: polygon(...)` edges; snap them apart (`rotation: -7 / +7`, `x: -60 / +60`) on myth-bust beats (`"BOTH ARE WRONG"`).
 - **Connected Room Travel (`whipBlur`):** Build one oversized room/bedroom stage (`2160px+`) and sweep camera with temporary `blur(12px)` mid-pan from subject → floor object instead of cutting to a separate photo.
 - **Day-to-Night Lighting & Dawn Shifts:** Keep one room plate and layer color/darkness overlays + window sunlight masks to cycle `warm lamp` → `indigo night` → `cold dawn` while props swap to cold ash.
-- **Real Interactive Hand Acting:** Separate arm/hand cutouts reach in to slide a door bolt, lift a pot handle, pour water, or tap a `"FOLLOW" → "FOLLOWING ✓"` UI button.
+- **Real Interactive Hand Acting:** Separate arm/hand cutouts reach in to slide a door bolt, lift a pot handle, pour water, write in a notebook, or tap a `"FOLLOW" → "FOLLOWING ✓"` UI button.
 - **Built-in HTML/SVG Hardware & Metaphors:** Analog O2 gauge needles (`needle()`), rainbow color-wheel fan fold-outs, `|<-- 30 CM -->| ` dimension lines, architectural SVG floorplans, wooden stacking cubes beside counters, pulsing organ vessels that dim on deprivation, POV eyelid close (`clip-path: inset(45% 0)`), and phone family-chat mockups.
-- **60 FPS Cloud Render:** Both benchmark channels run at **`60 fps`** so fast 250 ms whip-pans and falling pieces look silky-smooth (set default `fps: 60` on `.github/workflows/render-reel.yml`).
+- **60 FPS Cloud Render:** Target **`60 fps`** so fast 250 ms whip-pans, flips, and falling pieces look silky-smooth (set default `fps: 60` on `.github/workflows/render-reel.yml`).
+
+---
+
+## 9. Third Channel Master Comparison & `FtrB5p258k0` Techniques (Sleep Deprivation, 115.5 s)
+
+Comparing **all 3 real channel videos side-by-side** (`bvPhAzbTDfI` 131 s CO Incident, `jrOnNWELZQA` 96 s Cauliflower Myth-Buster, `FtrB5p258k0` 115.5 s Randy Gardner Sleep):
+
+1. **Unified Channel Script Rhythm (`~2.8 words/sec`):**
+   - `bvPhAzbTDfI`: Cold Shock Incident -> Exact Date/Place (`14 Jan 2024`) -> Myth Tear -> Biological Chain (`200x`) -> Institutional Stat (`AIIMS 95%`) + Repeat Case -> Prevention -> Family Share CTA.
+   - `jrOnNWELZQA`: Contrarian Food Claim -> *"Step-by-step..." + Early Follow button (`9 s`)* -> Anatomy -> Pest Citation (`Univ. of Minnesota`) -> Verdict (`NAHI`) -> Scarier Brain-Worm Escalation -> Agency Distinction (`CDC`) -> Kitchen Protocol + Final Verdict.
+   - `FtrB5p258k0`: Extreme Personal Question (`"Kitne din bina soye?"`) -> `2026 -> 1964` Historical Case (`Randy, 17`) + Open Loop (`11ve din kya hua?`) -> **Delayed Mechanism FIRST (`Adenosine -> Coffee Masks It -> Repair/Immunity -> Sleep Debt Risks`)** -> Chronological Escalation (`Day 1–3 -> Day 4 Hallucinations -> Day 5 Forest Portal -> Day 11 Stuck at 65 -> 15hr Sleep`) -> `Microsleep` + Rat Proof (`Week 2->3 Dead`) + Guinness Record Padlock + Rare Genetic Constellation -> POV Bed Bookend Loop + Comment Question CTA.
+2. **Additional High-Retention Visual Moves Confirmed in `FtrB5p258k0`:**
+   - **Diagonal Corner Page Peel (`cornerPeel()`):** At `4.25 s`, the bottom-right corner of 2026's night bedroom peels diagonally up-left to reveal 1964 Randy's desk — clean, tactile paper transition between timelines.
+   - **Gear-Driven Scoreboard & Day Flip (`stepFlip()`):** Teal brass mechanical counter with spinning gears flips `100 -> 93 -> 72 -> 65` with `-7` badge, then camera punches in hard on `65` (`STUCK AT 65`).
+   - **Weekly Battery Pill Strip (`M-T-W-T-F-S-S`):** Vertical rounded bars filling/draining beside an analog clock show daily sleep debt concretely.
+   - **Shadow-to-Silhouette Morph & Heal Wipe:** Streetlight casts a straight sign shadow that morphs into a walking black silhouette (`State A -> B` hallucination); knee wound bandaged/raw wipes cleanly to healed skin (`Body Repairs`).
+   - **Metaphor Prop Combos (Zero Abstract Slides):** File drawer tidy (Memories Saved) -> spilled crooked cards (Focus Weaker); Thermometer red mercury shake + popping blue tissues (Sick More Often); Green leather belt + white sugar cube stack + beating heart over ECG wave (Obesity / Diabetes / Heart).
+   - **Paper Scorch Burn Reveals:** Morning kitchen scene develops jagged toasted scorch holes eating into breakfast props while title says `EYES OPEN... NOBODY HOME / ASLEEP WHILE AWAKE`.
+   - **Rubber Stamp + Book Brass Padlock (`RECORD CLOSED`):** Open green *Book of Records* gets slammed by a brown stamp (`LONGEST TIME AWAKE`), closes, and locks shut with a red strap + brass padlock.
+   - **Glowing Village Constellation & Bookend Loop:** Night hillside houses connect sequentially via a dashed luminous line (genetic link), ending with overhead spinning ceiling fan tilting straight back into the exact opening **POV bed + curtains** frame.
+
 

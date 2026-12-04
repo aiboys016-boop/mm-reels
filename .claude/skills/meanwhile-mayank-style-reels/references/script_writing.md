@@ -1,48 +1,83 @@
-# Writing the script (when the user has only a topic, or wants a script checked)
+# Writing the script — 3-Video Channel Master Formula
 
-A reel in this style is a short spoken story about one myth, habit or fact: a problem the viewer lives with, why the
-usual answer fails, the real reason (shown with props), the fix, and a calm ending. The pictures are planned from the
-words, so the script decides everything that follows.
+Distilled directly from **3 full channel flagship Shorts** (`bvPhAzbTDfI` 131 s, `jrOnNWELZQA` 96 s, `FtrB5p258k0` 115.5 s).
+Pictures and props are built **sentence-by-sentence directly from the words** — a weak abstract script produces weak visuals.
 
-In the AST_BTS project, `08_Styles/00_SCRIPT_RULES.md` wins on voice (his real phrases). Read it first there.
+---
 
-## Length → words
+## 1. Real Pacing & Word Budget (Measured Across All 3 Videos)
 
-Natural Hinglish narration runs about **2 words per second** (the chai voice-over: 80 words in 39 s).
+Natural energetic Hinglish documentary delivery runs at **`~2.7–2.9 words per second`** (`160–175 words/min`, crisp zero-fluff transitions) — faster and denser than older 2 wps drafts.
 
-| Reel | Words (about) | Lines (6–14 words each) |
-|---|---|---|
-| 30 s | 60 | 6–8 |
-| 45 s | 90 | 9–11 |
-| 60 s | 120 | 12–15 |
-| 90 s | 180 | 18–22 |
-
-## The 6 steps, in order (label each line with its step)
-
-| Step | What it does | Share of the reel | Chai example |
+| Target Length | Words (about) | Spoken Lines (6–14 words/line) | Best Use Case |
 |---|---|---|---|
-| **1. Pain** | The first line is a habit or situation the viewer already lives: "haan, main bhi aisa karta hoon". | first 3–5 s | "Khane ke turant baad ek garam chai… India mein har ghar ki aadat hai." |
-| **2. Poke** | Question the habit: what is it secretly doing? Add one real, sourced number. | ~20% | "Par kya aapko pata hai, aapke pet mein ye chai roz kya karti hai? India mein 57% se zyada logon mein iron ki kami hai." |
-| **3. Reason** | The mechanism, simply, in objects the viewer can picture (tannin "locks" iron). | ~30% | "Chai mein hota hai tannin. Jaise hi khana aur chai saath milte hain, tannin iron ko pakad ke lock kar deta hai." |
-| **4. Fix** ★ | The simple practical fix. **★ Mark this first Fix line: the music switches from dark to calm here.** | ~20% | "To chai chhodni nahi hai, bas khane aur chai ke beech 1 ghante ka gap rakhna hai." |
-| **5. Recap / payoff** | Back to the first line's habit, now solved; the good result. | ~10% | "Khana alag, chai alag, tabhi dono ka poora fayda milega." |
-| **6. CTA** (optional) | Follow / subscribe with a reason, only if the user gave an ending line. | last 2–3 s | "Aise aur myths ke liye follow kar lena." |
+| **45 s** (tight) | ~125 words | 10–13 lines | Quick single myth or tip |
+| **60 s** | ~170 words | 14–18 lines | Compact science explainer |
+| **95–100 s** *(jrOnNWELZQA: 96 s)* | ~275 words | 22–28 lines | Dual-question Myth-Buster |
+| **115–130 s** *(FtrB5p258k0: 115.5 s, bvPhAzbTDfI: 131 s)* | ~330–375 words | 28–36 lines | Full Incident / Case Experiment + Mechanism |
 
-## How the lines should sound
-- **Spoken, not written.** One thought per line, 6–14 words, joined with "to / aur / par / bas / ab". No long sentences with two commas.
-- **Talk to "aap"** (Hinglish) or "you" (English). Ask a question and answer it: "Iska result? Aapki body 60% tak kam iron absorb kar paati hai."
-- **Things, not abstractions.** Every line should give the picture something to *do*: a prop to drop, a number to count, a lock to close, a map to fill. If a line has nothing to show, rewrite it so it does.
-- **Repeat the key word** instead of a pronoun ("tannin… tannin iron ko…"). It becomes the title.
-- **Numbers only with a real source.** Write the source next to the line in the script ("57% = NFHS-5, women 15–49"). A number from nowhere gets no card, or gets cut.
-- **No fear-mongering, no medical advice beyond the simple fix.** Say "doctor se baat karein" for anything serious.
+---
 
-## Checks before showing the script
-- [ ] The first line is the Pain (no greeting, no channel name first).
-- [ ] Word count fits the length (table above, ±10%).
-- [ ] Every line has something to show.
-- [ ] Every number has its source written next to it.
-- [ ] The first Fix line is marked ★.
-- [ ] It sounds right read aloud at a calm pace (read it once yourself at 2 words per second).
+## 2. Three Proven Script Archetypes (Choose One First)
 
-Write it into the reel's `SCRIPT.md` (from `templates/SCRIPT_TEMPLATE.md`), show it, take changes, then ask the user to
-record it (`references/start_questions.md`, "How to record").
+Never force every topic into one rigid habit-tip structure. Pick the archetype that matches the user's topic:
+
+### Archetype A — True Shock Incident + Silent Killer (`bvPhAzbTDfI`, 131 s)
+*Use for: health hazards, hidden dangers, real tragedies, warnings.*
+1. **Cold-Open Shock Outcome (0–9 s):** Real event outcome WITHOUT naming the culprit yet (*"Dilli mein ek poora parivaar raat ko sone jaata hai, agli subah koi nahi uthta..."*). End hook on intrigue (*"...sirf ek cheez ne jaan li, aur unhe ehsaas tak nahi hua"*).
+2. **Exact Date + Place Anchor (9–18 s):** Specific timestamp & location (*"14 January 2024, Dilli ka Alipur — sardi ki sabse thandi subah"*). Turns abstract warning into real news evidence (`The Tribune` + date flip).
+3. **Common False Assumption (18–29 s):** State 2 things people believe keep them safe -> flatly reject both (*"Log sochte hain dhuan nikal gaya to khatra khatam... Lekin dono baatein galat hain"*).
+4. **Micro Chain-Reaction Mechanism (29–80 s):** Trace step-by-step inside the body/object using one shocking multiplier (**`200x` tighter than oxygen**) + counter-intuitive trap (*body sensor fooled, no breathlessness*).
+5. **Institutional Proof + Repeat Case (80–103 s):** Named hospital/govt data (**AIIMS Delhi 15-year record: `95%` winter deaths**) + 2nd real case (**Punjab family**).
+6. **Practical Safety Protocol (103–122 s):** Clear action checklist (extinguish before sleeping, keep outside, warning signs).
+7. **Altruistic Share CTA (122–131 s):** *"Apne ghar walon ko zaroor bhejiye — kya pata aapka ek message kisi ki zindagi bacha sake."*
+
+### Archetype B — Contrarian Viral Myth-Buster (`jrOnNWELZQA`, 96 s)
+*Use for: viral food/health claims, "is X harmful or safe?", fact vs fake.*
+1. **Shock Claim Question + Early Follow Lock (0–10 s):** Challenge an everyday assumption (*"Kya aap jaante hain jo phoolgobhi aap khaate hain woh veg nahi non-veg hai? Chaliye step-by-step samajhte hain — lekin aage badhne se pehle page ko follow kar lo"*). Note the `"FOLLOW -> FOLLOWING ✓"` interaction right before mechanism!
+2. **Scientific Definition of Hero Object (10–25 s):** Name species/part visually (*Brassica oleracea*, *curd* — makes viewer trust the explanation).
+3. **Real Cause + Named University Study (25–43 s):** Explain why the myth exists (butterflies/moths lay eggs inside florets) + **University of Minnesota** pest list.
+4. **Clear Verdict #1 (43–51 s):** Ask directly & answer bluntly (*"To jawab hai: NAHI!"*).
+5. **Escalate to the Scarier Rumor (51–63 s):** Voice the exact scary WhatsApp claim (*"Lekin aapne yeh bhi suna hoga keeda dimaag tak pahunch sakta hai — to kya yeh sach hai?"*).
+6. **Named Agency Clinical Distinction (63–81 s):** Quote **CDC** (*Neurocysticercosis* / *Taenia solium*) -> draw sharp line (*"bilkul alag organisms hain"*).
+7. **Practical Kitchen Protocol + Clean Verdict (81–96 s):** Wash/cut/cook method + one-sentence final truth (*"Contamination hai, non-veg hone ka saboot nahi"*).
+
+### Archetype C — Extreme Question + Case Experiment + Delayed Mechanism (`FtrB5p258k0`, 115.5 s)
+*Use for: human body limits, science experiments, weird biology, habit consequences.*
+1. **Extreme Direct Question (0–4 s):** Personal challenge (*"Aap zyada se zyada kitne din bina soye reh sakte ho?"*).
+2. **Dated Case Anchor + Open Loop (4–18 s):** Year + Age + Person (**1964, America, 17-year-old Randy Gardner**) -> drop curiosity hook (**"Par 11ve din kya hua, aap shayad hi soch sakte ho"**).
+3. **Mechanism BEFORE Story Payoff (18–53 s) *(CRITICAL RETENTION TRICK)*:** Do NOT reveal Day 11 immediately! Cut to `"Dekho, jitni der hum jaagte hain..."`: explain chemical buildup (`Adenosine`), coffee myth (`only hides signal`), repair/immunity benefits, and lack-of-sleep harms (`focus, sick, obesity, diabetes, heart`). Viewer stays locked waiting for Randy's Day 11!
+4. **Escalating Day-by-Day Payoff (53–80 s):** Now pay off the open loop chronologically: **Days 1–3** (normal) -> **Day 4** (hallucinations: street sign = person, famous football star) -> **Day 5** (forest path inside bedroom) -> **Day 11** (`100 - 7` test freezes at `65`: *"Yaad hi nahi main kya kar raha tha"*) -> Recovery (`15 hours` sleep).
+5. **Scientific Twist + Animal Limit + Policy Ban (80–108 s):** `Microsleep` ("jaagte hue bhi so raha ho") -> Lab rats forced awake (`dead in 2–3 weeks`) -> **Guinness World Records** banned attempt -> Rare genetic edge case (**Fatal Familial Insomnia**).
+6. **Core Principle + Comment Question CTA (108–115.5 s):** *"Isliye neend se kabhi compromise nahi karna chahiye. Kya aapki sleep cycle sahi hai? Comments mein zaroor bataiye."* (Bookends right back to the 0 s POV bed!)
+
+---
+
+## 3. Side-by-Side Comparison Across All 3 Channel Videos
+
+| Element | `bvPhAzbTDfI` (Angithi CO) | `jrOnNWELZQA` (Cauliflower) | `FtrB5p258k0` (No Sleep) |
+|---|---|---|---|
+| **Length & Words** | `131 s` (~375 words) | `96 s` (~275 words) | `115.5 s` (~335 words) |
+| **Opening 4 s** | Tragedy in bedroom, culprit hidden | Shock veg/non-veg question | Personal limit question + Day 01–03 |
+| **Authority Anchor** | `14 Jan 2024, Alipur` + **AIIMS Delhi (95%)** + **The Tribune** | **Univ. of Minnesota** + **CDC** | **1964, Randy Gardner (17)** + **Guinness Book** |
+| **Retained Tension** | `"Aur unhe ehsaas tak nahi hua"` | Early Follow button at 9 s + 2nd brain-worm scare at 51 s | Opens 11-day loop at 12 s, pays off only at 53–80 s! |
+| **Verbal Signposts** | `"Aur sabse hairaan karne wali baat..."`, `"Lekin dono baatein galat hain"` | `"Chaliye step-by-step samajhte hain"`, `"To jawab hai: NAHI!"` | `"Dekho..."`, `"Yun keh lo ki..."`, `"Isliye kabhi compromise nahi..."` |
+| **CTA Strategy** | Share with family to save lives | Follow early before answer (9 s) + verdict recap | Comment yes/no question + bed callback |
+
+---
+
+## 4. Non-Negotiable Line Rules (So Cutouts & Camera Work Effortlessly)
+
+- **Zero pure philosophy lines:** Every spoken sentence MUST name at least one **visible prop, number, date, body organ, named institution, or physical verb** (`"Adenosine jama hota hai"`, `"100 se 7 ghatane ko kaha"`, `"Bloodstream ka hemoglobin CO ko 200x kas ke pakadta hai"`). If a sentence paints nothing on screen, rewrite it.
+- **Short spoken clauses (6–14 words):** Connect beats verbally with `"Lekin..."`, `"Aur..."`, `"Ab..."`, `"Par jab..."`, `"Yun keh lo ki..."`. Never stack 3 commas in one sentence.
+- **Sourced facts only:** Write the exact institution/study in brackets (`[AIIMS Delhi 15yr]`, `[CDC]`, `[Univ. of Minnesota]`) beside every statistic in `SCRIPT.md`.
+- **Plan the music switch point ★:** Mark where heavy tension shifts to clear solution/prevention (for Incident/Myth-Buster reels, right at the practical fix or calm recap; for Experiment reels, at recovery/takeaway).
+
+## Pre-Flight Script Checklist
+- [ ] Selected Archetype (`A: True Incident`, `B: Myth-Buster`, or `C: Experiment + Delayed Mechanism`).
+- [ ] Hook grabs in <= 4 s without channel greeting, logo intro, or throat-clearing.
+- [ ] Open loop or second escalation keeps viewer past 15 s & 50 s (`"11ve din kya hua"` / `"kya keeda dimaag..."`).
+- [ ] Word count fits **`~2.8 words/sec`** (`270–380` words for `95–130 s`, or proportional if shorter).
+- [ ] Every single spoken line gives the animator a concrete cutout prop, counter, or state swap (`A -> B`).
+- [ ] Named authorities / statistics cited verbatim beside their lines.
+- [ ] CTA matches archetype (`Share to protect`, `Early Follow + Verdict`, or `Comment cycle check`).

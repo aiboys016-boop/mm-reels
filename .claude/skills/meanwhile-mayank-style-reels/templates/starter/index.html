@@ -240,6 +240,16 @@ function tearSplit(lSel, rSel, t, dur) {          /* split ragged card halves ap
 function needle(sel, t, deg, dur) {               /* rotate gauge dial hand cleanly around bottom pivot */
   tl.to(sel, { rotation: deg, duration: dur || 0.55, ease: "elastic.out(1, 0.5)", transformOrigin: "50% 90%" }, t);
 }
+function cornerPeel(outSel, inSel, t, dur) {       /* diagonal page corner peel transition (FtrB5p258k0 style) */
+  dur = dur || 0.45;
+  tl.set(inSel, { opacity: 1 }, t);
+  tl.fromTo(outSel, { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
+    { clipPath: "polygon(0 0, 0 0, 0 0, 0 0)", duration: dur, ease: "power2.inOut", immediateRender: false }, t);
+}
+function stepFlip(sel, vals, t, dt) {              /* flip scoreboard/day/year text cleanly (e.g. 2026->1964 or 100->65) */
+  const el = document.querySelector(sel); if (!el) return;
+  vals.forEach((v, i) => tl.call(() => { el.textContent = v; }, null, t + i * (dt || 0.35)));
+}
 
 /* ===== A 0–3.30: drift, coins drop one by one into a column, punch-in on the last ===== */
 show("#sA", 0, 3.30);
