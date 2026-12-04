@@ -1,0 +1,82 @@
+name: Render Reel (Cloud 0% Local Load)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mm_reels/medusa_myth_v1/index.html"
+  workflow_dispatch:
+    inputs:
+      reel_dir:
+        description: "Reel folder relative to repo root"
+        required: true
+        default: "mm_reels/medusa_myth_v1"
+      fps:
+        description: "Render FPS"
+        required: true
+        default: "30"
+      strict_qc:
+        description: "Fail workflow if qc_motion.py fails"
+        type: boolean
+        required: true
+        default: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REEL_DIR: ${{ inputs.reel_dir || 'mm_reels/medusa_myth_v1' }}
+      FPS: ${{ inputs.fps || '30' }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg, Python numpy, and HyperFrames CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install numpy
+          npm install -g hyperframes@0.10.14
+          hyperframes browser ensure
+
+      - name: Pre-flight check
+        run: |
+          cd "$REEL_DIR"
+          hyperframes check
+
+      - name: Render video on cloud runner
+        run: |
+          cd "$REEL_DIR"
+          hyperframes render --output raw_render.mp4 --fps "$FPS"
+
+      - name: Motion QC gate
+        if: ${{ inputs.strict_qc != false }}
+        run: |
+          python .claude/skills/meanwhile-mayank-style-reels/scripts/qc_motion.py "$REEL_DIR/raw_render.mp4"
+
+      - name: Loudness normalize (-14 LUFS) & cleanup
+        run: |
+          REEL_NAME="$(basename "$REEL_DIR")"
+          cd "$REEL_DIR"
+          ffmpeg -y -i raw_render.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11" -c:a aac -b:a 192k "${REEL_NAME}_final.mp4"
+          rm -f raw_render.mp4
+          ls -lh "${REEL_NAME}_final.mp4"
+
+      - name: Upload final MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.run_number }}-final-reel
+          path: ${{ env.REEL_DIR }}/*_final.mp4
+          retention-days: 7

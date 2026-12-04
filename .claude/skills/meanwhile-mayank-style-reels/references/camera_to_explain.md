@@ -44,6 +44,8 @@ It keeps the frame alive; it never counts as the scene's deliberate move.
    origin-based `scale` tweens, never both on the same `.cam` (the picture jumps).
 8. **Variety.** Don't use the same move three times in a row. Across a 45 s reel use at least 5 kinds
    (push, travel, pull-back, whip/tilt, shake or focus pull).
+9. **Match-Cut + Rack Focus:** When cutting from an exterior/macro world to a diagram studio, keep the hero object at the exact same coordinates, start newly revealed parts blurred (`blur(4px)`), and snap sharp (`rack(..., 0, 0.25)`) as the camera pulls back.
+10. **250 ms Sequential Micro-Highlights:** For multi-part chains (`1 -> 2 -> 3`), light up each part every 0.25 s with a label pop + `1–3 px` concentric ripple ring while `follow()` pans across the wide plate.
 
 ## 3. Plates for a travelling camera
 

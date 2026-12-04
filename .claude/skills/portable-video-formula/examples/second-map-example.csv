@@ -1,0 +1,7 @@
+start_s,end_s,start_frame,end_frame_exclusive,fps,scene_id_or_ids,visual_action_or_hold,character_prop_change,camera,text_or_voice_cue,sfx_or_transition,notes
+0,1,0,60,60,EX01,मेज और चाबी दिखे,चाबी स्थिर,धीमा push,प्रश्न और title entry; VO planned,room ambience planned,fictional example
+1,2,60,120,60,EX01,चाबी पर ध्यान रुके,चाबी स्थिर,push settle,title hold,cut at end,fictional example
+2,3,120,180,60,EX02,हाथ चाबी की ओर पहुँचे,चाबी contact से पहले स्थिर,hold,VO planned,contact cue planned,fictional example
+3,4,180,240,60,EX02,चाबी उठे,हाथ और चाबी साथ ऊपर,hold,VO planned,soft contact planned,fictional example
+4,5,240,300,60,EX03,हाथ में चाबी और resolution,दोनों hold,धीमा pull,मिल गई title entry,soft resolve planned,fictional example
+5,6,300,360,60,EX03,अंतिम pose और title hold,दोनों स्थिर,settle,title readable,end,fictional example

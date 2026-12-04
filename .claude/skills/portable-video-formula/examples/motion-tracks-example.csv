@@ -1,0 +1,21 @@
+scene_id,track_id,layer_type,property,start_frame,end_frame_exclusive,start_value,end_value,easing,unit,notes
+EX01,camera.scale,camera,scale,0,120,1,1.04,smoothstep,ratio,"proposed, not reference measurement"
+EX01,key.x,prop,x,0,120,0.55,0.55,hold,screen_normalized,key remains on table
+EX01,key.y,prop,y,0,120,0.5,0.5,hold,screen_normalized,key remains on table
+EX01,title.opacity,text,opacity,0,18,0,1,ease_out_cubic,0-1,caption entry
+EX01,title.opacity,text,opacity,18,120,1,1,hold,0-1,readable hold
+EX02,camera.scale,camera,scale,120,240,1.04,1.04,hold,ratio,camera independent of hand
+EX02,hand.x,character,x,120,180,-0.2,0.55,smoothstep,screen_normalized,approach from off-screen
+EX02,hand.x,character,x,180,240,0.55,0.55,hold,screen_normalized,x held during lift
+EX02,hand.y,character,y,120,180,0.5,0.5,hold,screen_normalized,approach
+EX02,hand.y,character,y,180,240,0.5,0.25,smoothstep,screen_normalized,hand lifts
+EX02,key.x,prop,x,120,240,0.55,0.55,hold,screen_normalized,x aligns with hand
+EX02,key.y,prop,y,120,180,0.5,0.5,hold,screen_normalized,key static until contact
+EX02,key.y,prop,y,180,240,0.5,0.25,smoothstep,screen_normalized,key moves with hand after contact
+EX03,camera.scale,camera,scale,240,360,1.04,1,smoothstep,ratio,pull and settle
+EX03,hand.x,character,x,240,360,0.55,0.55,hold,screen_normalized,hand hold
+EX03,hand.y,character,y,240,360,0.25,0.25,hold,screen_normalized,hand hold
+EX03,key.x,prop,x,240,360,0.55,0.55,hold,screen_normalized,key in hand
+EX03,key.y,prop,y,240,360,0.25,0.25,hold,screen_normalized,key in hand
+EX03,title.opacity,text,opacity,248,268,0,1,ease_out_cubic,0-1,new title entry
+EX03,title.opacity,text,opacity,268,360,1,1,hold,0-1,new title reading hold

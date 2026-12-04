@@ -1,0 +1,47 @@
+{
+  "snake": {
+    "fps": 30,
+    "decoded_frames": 3823,
+    "duration_video_relative_s": 127.43333333333334,
+    "container_video_start_pts_s": 0.033333,
+    "frame_dimensions": "720x1280",
+    "md5": "c051466caa95a4432dea5b6e40fdcab0",
+    "drive_id": "1UTTk0BylvrHg1k6zcA3dgrgPf8V9_aeA",
+    "one_hz_manual_samples_including_fractional_final": 128,
+    "asr_words_unverified": 399,
+    "median_adjacent_frame_MAD": 1.648,
+    "p95_adjacent_frame_MAD": 10.572,
+    "high_change_frames_MAD20_hist025": 36,
+    "notes": "MAD and optical flow are screen proxies at 160x284, not true camera/object motion. High-change frames are not verified cuts. Timestamp is frame index / nominal fps, relative to first decoded video frame.",
+    "audio_mix_ebur128": {
+      "integrated_lufs": -24.1,
+      "loudness_range_lu": 3.1,
+      "estimated_true_peak_dbtp": -7.3,
+      "mono_asr_wav_seconds": 127.5008125,
+      "subjective_listening_performed": false
+    },
+    "audio_alignment_note": "AAC PTS gap ~0.033333 s after first 1024 samples; decoded WAV concatenates samples. Word CSV estimates PTS and video-relative times with this gap accounted for."
+  },
+  "carbon": {
+    "fps": 60,
+    "decoded_frames": 7878,
+    "duration_video_relative_s": 131.3,
+    "container_video_start_pts_s": 0.0,
+    "frame_dimensions": "1080x1920",
+    "md5": "50eaadaba8519f286d2215fd17f8e127",
+    "drive_id": "1AQ869RsRk9GEjjqZT4KexN_GziVLuz0X",
+    "one_hz_manual_samples_including_fractional_final": 132,
+    "asr_words_unverified": 416,
+    "median_adjacent_frame_MAD": 0.862,
+    "p95_adjacent_frame_MAD": 5.518,
+    "high_change_frames_MAD20_hist025": 28,
+    "notes": "MAD and optical flow are screen proxies at 160x284, not true camera/object motion. High-change frames are not verified cuts. Timestamp is frame index / nominal fps, relative to first decoded video frame.",
+    "audio_mix_ebur128": {
+      "integrated_lufs": -24.7,
+      "loudness_range_lu": 2.5,
+      "estimated_true_peak_dbtp": -7.7,
+      "mono_asr_wav_seconds": 131.285625,
+      "subjective_listening_performed": false
+    }
+  }
+}

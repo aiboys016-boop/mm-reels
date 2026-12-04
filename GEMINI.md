@@ -1,10 +1,11 @@
-# Agent instructions (Antigravity, Codex, Gemini CLI, any agent that reads AGENTS.md)
+# Agent Instructions — Fast Mode (Antigravity / Codex / Gemini CLI)
 
-This repo holds one skill: `.claude/skills/meanwhile-mayank-style-reels/`.
-When the user asks for a "Meanwhile Mayank / MM style / chai video" reel, or types `start` / `continue` for it:
+- **Primary Rulebook (Read First, Once):** `.claude/skills/meanwhile-mayank-style-reels/FAST_RULES.md` (distills `SKILL.md`, all `guides/`, all `references/`, and `../portable-video-formula/`). Open deep docs only if a specific edge case requires them.
+- **Mobile Planner:** `gemini-mobile/GEM_INSTRUCTIONS.md` · **Cloud Render (0% Laptop Heat):** `.github/workflows/render-reel.yml`
 
-1. Read `.claude/skills/meanwhile-mayank-style-reels/SKILL.md` fully and follow it (all `scripts/` paths there are
-   relative to that folder).
-2. Beginners: run `scripts/check_setup.sh`, ask before `--install`, then ask all start questions in one message.
-3. Windows users must run inside WSL2 Ubuntu; a phone cannot render (see README.md "Where it runs").
-4. Free and local only: no paid credits, no cloud render, no generated voices.
+## Fast Execution Rules
+1. **Act Fast, No Over-Analysis:** Read `FAST_RULES.md` + `assets/library/CATALOG.md` in 1 step, then build/edit directly. Never run repeated multi-round snapshots or re-analyze unchanged files.
+2. **Master Template Lock:** Initialize new reels with `python .claude/skills/meanwhile-mayank-style-reels/scripts/init_advanced_reel.py mm_reels/<topic>_v1 <seconds>`. Keep `templates/starter/` CSS, `Anton` fonts, and GSAP helpers locked; only swap topic scenes, props, titles, and audio timestamps. Never copy an old reel's topic code.
+3. **Clean Visuals Only:** Use continuous camera pans/zooms, `whipIn`, `fgWipe`, `rack`, impact `shake`, and physical cutouts/props. Never draw floating 2D SVG circles/stick-lines or a center `.crease` line over 3D renders.
+4. **Single-Render & Low-Heat:** Verify once (`npx hyperframes check` + 1 targeted snapshot), then render **once** via `.github/workflows/render-reel.yml` (0% laptop load) OR `npx hyperframes render --low-memory-mode --fps 30`. Run `qc_motion.py` + `loudnorm (-14 LUFS)` and delete raw `.mp4` so **only 1 final `.mp4`** exists.
+5. **Post-Upload Cleanup:** Whenever the user says they uploaded a video, immediately delete its rendered `.mp4` from the workspace while keeping `index.html`, `sheets/`, and `assets/`.

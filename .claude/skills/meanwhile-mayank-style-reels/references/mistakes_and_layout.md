@@ -66,7 +66,7 @@ check each item again before showing the video.
   picture jump. Set one origin per scene (on the main subject) and do every move from it.
 - **Don't leave a dead gap after something settles.** After the counter and tablets settled, nothing moved
   for 2 s and the motion gate failed. Put the next beat (a punch-in on the key word, a pulse on the items
-  that matter) within 2 s.
+  that matter, or continuous `1–3 px` concentric ripple rings / particles) within 2 s, targeting `median/2s >= 9.5` and `0%` still windows.
 
 ### Titles and text
 - **Don't put pink, gold or lime titles on mustard without help.** They were unreadable. Keep the strong top

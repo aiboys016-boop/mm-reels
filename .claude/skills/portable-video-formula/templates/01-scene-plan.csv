@@ -1,0 +1,1 @@
+scene_id,start_frame,end_frame_exclusive,fps,start_s,end_s,story_beat,voice_exact,visual_mode,visual_subject,scene_action,camera_motion,character_motion,prop_motion,effects_light,on_screen_text,text_cue,transition_out,asset_ids,image_prompt,negative_prompt,motion_prompt,sfx_ambience,voice_id_or_recording,continuity_to_next,verified_fact_source,qa_status,notes

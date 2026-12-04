@@ -1,0 +1,6 @@
+मेरे साथ दिए हुए portable-video-formula folder/ZIP को पढ़ो। सबसे पहले SKILL.md और START-HERE.md पढ़ो, फिर जरूरत के अनुसार guides और दोनों videos के reference images/study देखो। यह साँप और अंगीठी वाले दोनों videos से निकली broad image, storytelling और independent motion grammar का reusable baseline है, किसी एक video की कहानी copy करने का template नहीं।
+
+मेरे नीचे दिए script/topic के लिए relevant काम करो: कहानी को meaningful beats और scene-wise तथा second-wise CSV में बाँटो; हर scene का समय, exact narration, original image/asset brief, character/prop action, camera, text, sound, transition और continuity लिखो। जरूरत हो तो अलग numeric motion tracks और frame CSV दो। अगर मैं image या video बनवाऊँ तो actual tool/assets उपलब्धता बताकर बनाओ; केवल योजना को बना हुआ output मत कहो। पिछले चुने voice की availability/ID verify किए बिना किसी दूसरी voice को वही मत बताना।
+
+पहले केवल जरूरी सवाल पूछो या draft assumptions साफ लिखो; मेरे दिए facts/words मत बदलो। Reference के original prompts/settings को verified मत बताना; observed style और proposed settings अलग रखो। पुराने files नहीं बदलने हैं। अब मेरी script/topic यह है:
+[अपनी script या topic यहाँ लिखें]

@@ -32,11 +32,7 @@ and exactly what you need from them, and never leave them guessing which file or
      yes, run `scripts/check_setup.sh --install` (in the background if it is slow), then run the check again.
    - **Homebrew missing** (macOS): it needs the user's Mac password, so you cannot install it. Give them the one
      command the script prints, ask them to paste it into Terminal and tell you when it's done, then re-run the check.
-   - **Linux / Windows (WSL2):** `check_setup.sh` has an apt branch (ffmpeg, Node 22 via NodeSource, python3-venv,
-     whisper.cpp built from source). It needs zsh (`sudo apt install -y zsh`) and a sudo password the user types
-     themselves. **Native Windows (PowerShell) cannot run the scripts:** tell them to open **Ubuntu in WSL2**
-     (`wsl --install -d Ubuntu` in an admin PowerShell, once, then restart) and run the skill from there; their
-     Windows files are under `/mnt/c/Users/<name>/`. Say plainly that Linux/WSL is less tested than macOS.
+   - **Native Windows (PowerShell):** Python scripts (`init_advanced_reel.py`, `prep_plate.py`, `cutout.py`, `fit_titles.py`, `qc_motion.py`, `generate_frame_controls.py`) and `npx hyperframes` run **directly on Windows PowerShell** (no WSL2 needed). Use `.github/workflows/render-reel.yml` for 0%-laptop-load cloud rendering.
    - **Phone only (Gemini app, Claude app without a computer):** the render cannot run on a phone. Offer what a
      phone can do (script, beat sheet, image prompts: see `gemini-mobile/GEM_INSTRUCTIONS.md` in the repo) and
      tell them the render needs a computer or a cloud Linux session.
@@ -77,10 +73,16 @@ first unticked step.
 | `references/sound_and_music.md` | SFX placement, levels, the dark → calm music switch | Sound |
 | `references/mistakes_and_layout.md` | The user's 5 review notes, layout rules, every mistake already made once | **Before building and again before showing** |
 | `references/reference_reels.md` | What each of the 12 reference reels teaches, and where to look | When you need an idea for a beat |
+| `references/mayank_10m_playbook.md` | Pure production & animation rules (wide pans, 250 ms highlights, match-cut + rack focus, state-swaps, scale metaphors, bookend & zero dead frames) | Before planning any new beat sheet |
+| `guides/` | **Portable Video Formula Guides**: `01-IMAGE-STYLE.md`, `02-MOTION-CAMERA.md`, `03-SCRIPT-TO-CSV.md`, `04-VOICE-AND-QA.md` | Core anti-slop visual grammar, 5-track motion, CSV workflow, and QA |
+| `templates/sheets/` | **The 6 Planning Sheets**: `00-project-brief.md`, `01-scene-plan.csv`, `02-second-map.csv`, `03-motion-tracks.csv`, `04-image-assets.csv`, `05-audio-plan.csv`, `06-qa.csv` | Deep pre-production and second-by-second choreography |
+| `../portable-video-formula/` | Comparative research, 15 motion strips, 5 visual-reference frames, and CSV examples | When analyzing motion curves, physics, or scene breakdowns |
+| `scripts/init_advanced_reel.py` | Cross-platform Python initializer copying starter code canvas + 6 planning sheets | Start of any new advanced reel |
+| `scripts/generate_frame_controls.py`| Expands authored numeric track CSVs into per-frame control curves | When using numeric motion tracks |
 | `references/style_analysis.md`, `reference_gaps.md` | The first study of the style, and why the slideshow version failed | Background reading |
 | `assets/library/` | **Every plate and prop already made** (10 plates, 21 cut-out props, 7 old baked scenes, 24 uncut originals) with `CATALOG.md` and preview sheets | Workflow step 4, before asking for any image |
-| `scripts/` | `check_setup.sh` (check + install), `new_reel.sh`, `transcribe.sh`, `fit_titles.py`, `prep_plate.py`, `cutout.py`, `library_preview.py`, `music_bed.sh`, `qc_motion.py`, `contact_sheet.sh`, `loudnorm.sh` | At their workflow step |
-| `assets/` | Anton font (OFL), grain, 4 world plates, 8 SFX made in code (`scripts/make_sfx.sh`), no music: the user brings their own (licences: `assets/LICENSES.md`) | Copied in by `new_reel.sh` |
+| `scripts/` | `check_setup.sh`, `new_reel.sh`, `init_advanced_reel.py`, `transcribe.sh`, `fit_titles.py`, `prep_plate.py`, `cutout.py`, `generate_frame_controls.py`, `music_bed.sh`, `qc_motion.py`, `contact_sheet.sh`, `loudnorm.sh` | At their workflow step |
+| `assets/` | Anton font (OFL), grain, 4 world plates, 8 SFX made in code (`scripts/make_sfx.sh`), no music: the user brings their own (licences: `assets/LICENSES.md`) | Copied in by `new_reel.sh` / `init_advanced_reel.py` |
 
 ---
 
@@ -103,9 +105,41 @@ The first attempt was 7 still pictures with a slow zoom: it played like a slides
    Plan it per phrase as `move → target (on "word")` with `references/camera_to_explain.md`.
 
 **Motion gate:** `"$MMPY" scripts/qc_motion.py out.mp4` must PASS (median picture motion per 2 s ≥ 6.0 with the
-title zone ignored, ≤ 5% still windows). 11 of the 12 reference reels pass (9.2–12.8 / 0–3%; ref_06 has 6% still);
-V4 scores 7.72 / 0%; the slideshow version 1.73 / 37%. The gate catches a slideshow; it does not prove the style, so rules 1–3 and the review
+title zone ignored, ≤ 5% still windows). **Target `median/2s >= 9.5` and `0%` still windows** to match top-performing
+3.7M–11M reference reels (9.36–11.82 / 0%). The gate catches a slideshow; it does not prove the style, so rules 1–3 and the review
 still apply.
+
+---
+
+## 1B. Anti-AI-Slop & 5-Track Motion Directing (Portable Formula Fusion)
+
+To make a truly elite reel that beats the 10M+ reference benchmark, adhere to `guides/01-IMAGE-STYLE.md`, `02-MOTION-CAMERA.md`, `references/mayank_10m_playbook.md`, and these **6 Production Upgrades**:
+- **3D Stylized Blender/Octane Diorama Look (Zero Flat SVG Stickmen):** Generate rich saturated 3D diorama plates & isolated `#808080` prop cutouts (warm rim light, shallow DOF) matched to each topic. Never fall back to flat 2D stick figures.
+- **6–14 s Continuous Spatial Worlds:** Hold coherent worlds using wide-canvas pans, **250 ms foreground whip-wipes**, and **radial zoom-throughs** (`scale 1 -> 3.8` + blur) instead of hard-cutting every 2 s.
+- **Mandatory State-Swap & Posture Transformations:** Every hero prop/character should transform (`State A -> State B`: e.g. rusty -> clean, arms down -> raised, head back -> turned, dry -> hydrated) instead of just sliding static PNGs.
+- **Macro Zoom-Through, Fiber Growth & Particle Depth:** Mechanism scenes (`Mode C`) pair 3D cutouts with growing vector nerve/signal paths (`draw()`), `1–3 px` concentric ripple rings, and `depth()` parallax particles.
+- **Real Hand / Limb Interaction & Everyday Scale Props:** Use foreground hands interacting with props + real scale/metaphor objects (pencil, luggage tags + live waveforms, split-flap counters).
+- **Ultra-Short Screen Titles:** Keep Hinglish in voiceover, but keep on-screen Anton titles to **1–3 punchy words** (0.3 s readability).
+
+### 1. The 5 Independent Tracks (Zero Slop Zooms)
+"Whole image moving" is **NEVER** acceptable. Every beat plans five separate tracks:
+1. **Camera Track (`.cam`):** Drift, slow push, pull-back, tilt, look-at trajectory. Camera move serves story attention, not random shaking.
+2. **Character / Hand Track:** Poses, reach, grasp, joints (shoulder/elbow/wrist), follow-through. Never teleport limbs.
+3. **Hero Prop Track:** Separate cut-out object, translation, rotation, scale, landing coordinates, and physical stack order.
+4. **Interaction / Contact Track:** Real physical contact! Anticipation → impact squish → collision reaction → damping settle. Grounded shadows that contract on landing.
+5. **Screen-Space Type Track:** Anton Title L1 & L2 rising from mask, pinned evidence cards, split-flap counters, safe mobile margin.
+
+### 2. The Three Visual Modes (Choose per Beat)
+- **Mode A (Location / Human):** Grounded narrative scene (room, table, dusk street, overhead view). Establishes human context and stakes.
+- **Mode B (Exhibit Board):** Isolated hero prop placed on clean surface (mustard notebook paper, walnut desk, jewel-tone plate). Numbers, comparisons, counters, scale cards.
+- **Mode C (Mechanism / Diagram):** Macro cutaways, flow lines, particles, cross-sections. Visually connects the exterior object to the invisible internal science.
+
+### 3. Physics of Action Sequence
+Every significant action must follow the natural kinetic arc:
+$$\text{Start Pose} \longrightarrow \text{Anticipation} \longrightarrow \text{Travel} \longrightarrow \text{Contact / Impact} \longrightarrow \text{Reaction / Rebound} \longrightarrow \text{Settle & Rest}$$
+Props landing on tables get a synchronized drop SFX + impact squish (`scaleY: 0.88, scaleX: 1.08` for 0.08s) + shadow contraction.
+
+---
 
 ## 2. Pacing
 
@@ -139,62 +173,29 @@ Clear the title (0.12 s fade) just before a transition; the next Line 1 comes 0.
 
 Everything is free and local. Run scripts from the skill folder (paths below are relative to it).
 
-1. **Start the reel** (done by `start`, §0). `scripts/new_reel.sh <reel_folder> <seconds>` copies the starter
-   composition, Anton, grain, the world plates, the SFX and the four templates. Default folder: `mm_reels/<topic>_v1`
-   in the current working folder (in AST_BTS: `09_Videos/<ID>/06_Edit/<topic>_v1`). Bring the voice-over in with
+1. **Start the reel** (done by `start`, §0). Run `scripts/new_reel.sh <reel_folder> <seconds>` or cross-platform Python `python scripts/init_advanced_reel.py <reel_folder> <seconds>`. It copies the starter composition, Anton, grain, world plates, SFX, the four markdown guides, AND the 6 Portable Formula sheets into `<reel_folder>/sheets/`. Default folder: `mm_reels/<topic>_v1`. Bring the voice-over in with
    `ffmpeg -i <their file> -ar 48000 -b:a 192k <reel_folder>/assets/audio/voiceover.mp3` (any format works).
    Never reuse an old folder: each attempt is a new `_vN`.
 2. **Voice first.** `scripts/transcribe.sh <reel_folder>/assets/audio/voiceover.mp3 <reel_folder>/transcript`
    writes `words.tsv` (start, end, word). Find the pauses between phrases; they are the beat boundaries.
-   If it warns that a word lasts over 1.5 s, whisper lost sync there (it did on the chai voice at 17–30 s):
-   re-run that span alone as it prints, and add the offset back.
-3. **Beat sheet before any image** (`BEAT_SHEET.md`, one row per beat): time, spoken words, title L1 / L2 and
-   colour, set, what moves (a move from `references/motion_vocabulary.md`), camera (`move → target (on "word")`,
-   from `references/camera_to_explain.md`), SFX, and the rest box
-   (x, y, width) of every object that comes to rest. Tick the checklist at its bottom (≤ 2 s gaps, a framing
-   every ~3 s, a 3-action hook, titles fit, no rest boxes crossing, every number sourced) and **mark the
-   music switch row** (the first "fix" line). **Show the beat sheet to the user and wait for an OK** before
-   asking for images.
-4. **Images: library first.** Look at `assets/library/_preview_props.jpg` and `_preview_plates.jpg`, read
-   `assets/library/CATALOG.md`, and copy every plate or prop that fits into `<reel>/assets/img/` (a padlock,
-   a stomach, a thali, tablets, a tray, a map, a molecule, a clock, a mustard / walnut / emerald world…). List them
-   under "Reused from the library" in `IMAGES_NEEDED.md`. Then write one prompt per plate, prop, state and hand
-   that is still missing (rules are at its top; `examples/chai_v4/IMAGES_NEEDED.md` has 23 prompts that worked). The user generates them with a free tool
-   (ChatGPT or Gemini: paste one prompt, download the image, save it with the exact file name) into
-   `<reel>/assets/images_in/`; tell a beginner exactly that. If they said they can't make images, build from the
-   library and code-drawn things only. Never spend credits. Then:
-   - plates: `"$MMPY" scripts/prep_plate.py --all <reel>/assets/images_in <reel>/assets/img` (1080x1920, or an
-     overscan size for travel);
-   - props: `"$MMPY" scripts/cutout.py IN.png <reel>/assets/img/P1_x.png --check`; for pale objects and paper
-     sheets add `--mode color`. **Look at every `_check.png`** (dark + yellow) for halos and holes.
+   If it warns that a word lasts over 1.5 s, whisper lost sync there: re-run that span alone and add the offset back.
+3. **Deep Planning & Beat Sheet before any image** (`BEAT_SHEET.md`, `<reel>/sheets/01-scene-plan.csv`, `02-second-map.csv`, `03-motion-tracks.csv`):
+   Read `guides/03-SCRIPT-TO-CSV.md`, `guides/02-MOTION-CAMERA.md`, `references/camera_to_explain.md`, `references/motion_vocabulary.md`, `references/mayank_10m_playbook.md`, `references/reference_reels.md`, and `../portable-video-formula/examples/`.
+   Map time, spoken words, title L1 / L2, visual mode (Location vs Exhibit vs Mechanism), 5-track motion (Camera, Subject, Prop, Contact, Screen Type), SFX (`references/sound_and_music.md`), and object rest boxes. Fill `<reel>/sheets/00-project-brief.md` to lock fact claims and safety.
+   Tick the checklist (≤ 2 s gaps, framing every ~3 s, 3-action hook, titles fit, no rest boxes crossing) and **mark the music switch row** (the first "fix" line). **Show the beat sheet to the user and wait for an OK** before asking for images.
+4. **Images: library first & Anti-Slop prompts.** Look at `assets/library/_preview_props.jpg` and `_preview_plates.jpg`, read `assets/library/CATALOG.md`, and copy every plate or prop that fits into `<reel>/assets/img/`. List them under "Reused from the library" in `IMAGES_NEEDED.md` (from `templates/IMAGES_NEEDED_TEMPLATE.md`) and `<reel>/sheets/04-image-assets.csv`. Then write one prompt per missing plate, prop, state and hand following `guides/01-IMAGE-STYLE.md` and `../portable-video-formula/visual-references/README.md` (no baked text, isolated objects, consistent lighting, grounded shadows). User generates into `<reel>/assets/images_in/`. Then:
+   - plates: `python scripts/prep_plate.py --all <reel>/assets/images_in <reel>/assets/img` (1080x1920, or an overscan size for travel);
+   - props: `python scripts/cutout.py IN.png <reel>/assets/img/P1_x.png --check`; for pale objects and paper sheets add `--mode color`. **Look at every `_check.png`** for halos and holes.
    - states: check that A and B line up; if not, make one from the other or shift it.
-   - after the reel is approved, add its good new plates and props to `assets/library/` (descriptive names, a
-     row in `CATALOG.md`, originals in `sources/`) and run `"$MMPY" scripts/library_preview.py`, so the next reel
-     needs fewer new images.
-5. **Build** `index.html` (1080x1920, 30 fps) from the beat sheet, using the starter's helpers (`show`,
-   `drop`, `roll`, `draw`, `whipIn/Out`, `tiltIn/Out`, `title`) and moves copied from
-   `examples/chai_v4/index.html`. Layer order inside a scene: plate → back props → contact shadows → front props
-   → hands → particles. Above all scenes: a traveller layer, then `#vig`, titles, the overlay. All randomness
-   seeded. Before writing the timeline, reread `references/mistakes_and_layout.md`.
-6. **Music bed.** `scripts/music_bed.sh assets/music/bgm_dark_epic.mp3 assets/music/circle_lofi.mp3
-   <reel>/assets/audio/voiceover.mp3 <switch_s> <length_s> <reel>/assets/audio/bgm_mix.wav` (any other dark /
-   calm pair works; check the calm track's first 10 s for a quiet intro and pass its beat as CALM_START).
-   If the skill has no music (a shared copy) and the user has none, skip the bed: the reel runs on voice + SFX.
-   Add `<audio id="bgm" src="assets/audio/bgm_mix.wav" … data-volume="1.0">`. Send the user the `_preview.mp3`,
-   because the live preview plays only the voice.
-7. **Check without rendering.**
-   - `npx hyperframes check --json > check.json` (never pipe it into `head`), fix every error.
-   - `npx hyperframes snapshot --at <the end of every beat>` and look at each still for overlaps, peeking
-     props, early dots, plate edges, unreadable titles.
-   - Go through `references/mistakes_and_layout.md` item by item.
-8. **Review, then render once.** Open the live preview for the user: VideoHub `hub_live` if its tools are
-   available (AST_BTS, §6), otherwise `npx hyperframes preview` in the reel folder (it opens in the browser; tell
-   the user to write notes as "at 0:12, …"). Wait for notes, fix them in code, mark them done. Render only when the user asks. Then:
-   `"$MMPY" scripts/qc_motion.py <render>.mp4` (must PASS), `scripts/contact_sheet.sh <render>.mp4` (compare with
-   `../reference_sheets/`), and `scripts/loudnorm.sh <render>.mp4 <final>.mp4` (−14 LUFS / −1 dBTP on a copy).
-
-`source ~/.mm-reels/env.sh` puts Node 22 first for the HyperFrames CLI. Render locally only
-(`npx hyperframes render --output <reel>/<topic>_v1.mp4 --fps 30` in the reel folder, or `hub_render` in AST_BTS), never in the cloud.
+   - after approval, save good new assets to `assets/library/` so future reels need fewer generations.
+5. **Build** `index.html` (1080x1920, 30 fps) from the beat sheet and scene plan, using `templates/starter/index.html` + `engine/engine.js` helpers (`show`, `drop`, `roll`, `draw`, `whipIn/Out`, `tiltIn/Out`, `title`, `fgWipe`, `rack`), `references/titles_overlay_worlds.md`, `references/sound_and_music.md`, and studying motion patterns in `examples/chai_v4/index.html` (without copying old topic scenes). Layer order: plate → back props → contact shadows → front props → hands → particles. Above all scenes: traveller layer, then `#vig`, titles, overlay.
+6. **Music bed.** `scripts/music_bed.sh assets/music/bgm_dark_epic.mp3 assets/music/circle_lofi.mp3 <reel>/assets/audio/voiceover.mp3 <switch_s> <length_s> <reel>/assets/audio/bgm_mix.wav` (or ffmpeg ducking per `references/sound_and_music.md`). Add `<audio id="bgm" src="assets/audio/bgm_mix.wav" … data-volume="1.0">`. Send user `_preview.mp3`.
+7. **Check & Pre-Flight QA without rendering.**
+   - `npx hyperframes check --json > check.json`, fix every syntax/timing error.
+   - `npx hyperframes snapshot --at <the end of every beat>` and review contact sheet stills for overlaps, unreadable titles, and plate edges.
+   - Verify `<reel>/sheets/06-qa.csv` checklist (`guides/04-VOICE-AND-QA.md`: physical contact, safe mobile margins, audio-word sync).
+   - Go through `references/mistakes_and_layout.md`, `references/reference_gaps.md`, and `references/style_analysis.md` item by item.
+8. **Review, then render once.** Open `npx hyperframes preview` in the reel folder and wait for review notes. When ready to render, run **once** locally (`npx hyperframes render --low-memory-mode --output <reel>_raw.mp4 --fps 30`) OR push & trigger `.github/workflows/render-reel.yml` on GitHub Actions (0% laptop load). Then run `python scripts/qc_motion.py <render>.mp4` (must PASS), `ffmpeg` `loudnorm` (`-14 LUFS`, `-c:v copy`) to `<reel>_final.mp4`, and delete `<reel>_raw.mp4` so **only 1 final `.mp4`** remains.
 
 ## 5. Facts and honesty
 

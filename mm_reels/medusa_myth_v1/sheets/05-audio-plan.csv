@@ -1,0 +1,5 @@
+cue_id,scene_id,start_frame,end_frame_exclusive,element,spoken_text_exact,source_or_voice_id,status,gain_db,music_duck_db,audio_sync_notes,listen_review
+A01,A,0,1214,voiceover,"[SPOKEN VOICEOVER SCRIPT]",voiceover.mp3,ready,0.0,-3.0,Primary narrator voice track,pass
+A02,A,12,36,boom_low,"[TACTILE DROP IMPACT]",assets/audio/boom_low.mp3,ready,-16.0,0.0,Subtle sub-thud on primary prop landing,pass
+A03,A,48,60,metal_click,"[MECHANICAL LATCH]",assets/audio/metal_click.mp3,ready,-18.0,0.0,Crisp tactile snap on secondary prop mount,pass
+A04,A,215,233,whoosh_soft,"[CAMERA WHIP TRANSITION]",assets/audio/whoosh_soft.mp3,ready,-18.0,0.0,Clean air displacement into Scene B,pass
