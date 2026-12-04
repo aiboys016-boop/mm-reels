@@ -220,11 +220,25 @@ function depth(scene, t, dx, dy, dur) {          /* parallax: layers with data-d
   });
 }
 function ripple(sel, t, dur, s1) {                /* concentric 1-3px sound/signal ripple ring */
-  tl.fromTo(sel, { scale: 0.5, opacity: 0.95, transformOrigin: "50% 50%" }, { scale: s1 || 2.0, opacity: 0, duration: dur || 0.85, ease: "power2.out" }, t);
+  tl.fromTo(sel, { scale: 0.5, opacity: 0.95, transformOrigin: "50% 50%" }, { scale: s1 || 2.0, opacity: 0, duration: dur || 0.85, ease: "power2.out", immediateRender: false }, t);
 }
 function fgWipe(sel, t, dur) {                    /* 250ms foreground blurred shoulder/prop wipe across frame */
-  tl.fromTo(sel, { x: 1200, opacity: 1, filter: "blur(18px)" }, { x: -1200, opacity: 1, filter: "blur(18px)", duration: dur || 0.25, ease: "power1.inOut" }, t);
+  tl.fromTo(sel, { x: 1200, opacity: 1, filter: "blur(18px)" }, { x: -1200, opacity: 1, filter: "blur(18px)", duration: dur || 0.25, ease: "power1.inOut", immediateRender: false }, t);
   tl.set(sel, { opacity: 0 }, t + (dur || 0.25));
+}
+function whipBlur(cam, t, x, y, s, dur) {         /* connected-world whip pan with mid-travel directional blur */
+  dur = dur || 0.34;
+  look(cam, t, x, y, s, dur, "power3.inOut");
+  tl.to(cam, { filter: "blur(10px)", duration: dur * 0.45, ease: "power2.in" }, t);
+  tl.to(cam, { filter: "blur(0px)", duration: dur * 0.55, ease: "power2.out" }, t + dur * 0.45);
+}
+function tearSplit(lSel, rSel, t, dur) {          /* split ragged card halves apart on myth-bust */
+  dur = dur || 0.28;
+  tl.to(lSel, { x: -42, y: 12, rotation: -7, duration: dur, ease: "back.out(1.7)" }, t);
+  tl.to(rSel, { x: 42, y: 16, rotation: 7, duration: dur, ease: "back.out(1.7)" }, t);
+}
+function needle(sel, t, deg, dur) {               /* rotate gauge dial hand cleanly around bottom pivot */
+  tl.to(sel, { rotation: deg, duration: dur || 0.55, ease: "elastic.out(1, 0.5)", transformOrigin: "50% 90%" }, t);
 }
 
 /* ===== A 0–3.30: drift, coins drop one by one into a column, punch-in on the last ===== */

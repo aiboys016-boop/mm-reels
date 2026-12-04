@@ -21,7 +21,7 @@
 - **Paper Cutout Animation (NEVER Photo Transitions):** Never build a reel by swapping full-screen baked JPG photos every 2s. Keep **3–5 clean empty worlds** and animate **multiple independent PNG cutouts + State A->B swaps + organic props** acting out the story on screen (approach -> strike/contact -> reaction/transform -> settle, like `snakebite` & `chai_v4`).
 - **Zero static holds (>2s):** Camera (`.cam`) ALWAYS drifts or moves (`look()`), independent of Subject, Hero Prop, Contact (`shake`/squish), and Type Track.
 - **3 Visual Modes:** `Location/Diorama`, `Exhibit Board`, `Mechanism/Diagram`.
-- **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `rack` focus blur, zoom-through. **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**
+- **Clean transitions only:** `whipIn`, `tiltIn`, `fgWipe` (250ms), `whipBlur()` connected room travel, `tearSplit()` card rip, `needle()` gauges, `rack()` focus blur, zoom-through (see `references/mayank_10m_playbook.md` §8). **Do NOT add tacky 2D SVG circles/stick-lines or center `.crease` over 3D renders.**
 - **Motion target:** `qc_motion.py` PASS (`median/2s >= 6.0`, aim `>= 9.5`; `still <= 5%`, aim `0%`).
 
 ## 5. Titles, Worlds & Audio (`references/titles_overlay_worlds.md`, `sound_and_music.md`)
@@ -30,4 +30,4 @@
 
 ## 6. Fast Pre-Flight & Single Render (`guides/04-VOICE-AND-QA.md`, `mistakes_and_layout.md`, `reference_gaps.md`, `style_analysis.md`)
 - Run **once**: `npx hyperframes check` (`0` errors) + **1 quick snapshot** on key scenes. Do not loop endlessly analyzing.
-- Render **once**: `.github/workflows/render-reel.yml` (GitHub cloud, **0% laptop load**) OR `npx hyperframes render --low-memory-mode --fps 30` -> `qc_motion.py` -> `loudnorm -14 LUFS` -> delete raw `.mp4`.
+- Render **once**: `.github/workflows/render-reel.yml` (GitHub cloud at **`60 fps`**, **0% laptop load**) OR local `npx hyperframes render --low-memory-mode --fps 30` -> `qc_motion.py` -> `loudnorm -14 LUFS` -> delete raw `.mp4`.

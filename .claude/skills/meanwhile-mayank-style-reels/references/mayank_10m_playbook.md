@@ -45,3 +45,14 @@ Pure execution rules for building high-motion (`median/2s >= 9.5`, `0%` still) t
 - **Live Data Cards & Luggage Tags:** Attach physical paper luggage tags (`3½ YEARS`, `7+ YEARS`) onto real objects and pair them with cream waveform/ECG strips that `draw()` live beneath.
 - **Nerve / Signal Path Growth:** Animate vector fiber paths (`draw()`, `0.6–1.0 s`) growing directly out of 3D cellular cutouts while glowing pulses travel along them.
 
+---
+
+## 8. `bvPhAzbTDfI` & `jrOnNWELZQA` Frame-by-Frame Code Blueprint (`60 fps`)
+- **Multi-State Prop Chains (3–4 States on One Object):** Animate the same container across physical phases instead of static swaps (`empty pot` → coal pieces `drop()` in → glowing orange embers ramp → steel lota hand pours water → steam wisps + cold ash cutout).
+- **Ragged Paper Card Tearing (`tearSplit`):** Duplicate a card into `.tear-l` and `.tear-r` with matching jagged `clip-path: polygon(...)` edges; snap them apart (`rotation: -7 / +7`, `x: -60 / +60`) on myth-bust beats (`"BOTH ARE WRONG"`).
+- **Connected Room Travel (`whipBlur`):** Build one oversized room/bedroom stage (`2160px+`) and sweep camera with temporary `blur(12px)` mid-pan from subject → floor object instead of cutting to a separate photo.
+- **Day-to-Night Lighting & Dawn Shifts:** Keep one room plate and layer color/darkness overlays + window sunlight masks to cycle `warm lamp` → `indigo night` → `cold dawn` while props swap to cold ash.
+- **Real Interactive Hand Acting:** Separate arm/hand cutouts reach in to slide a door bolt, lift a pot handle, pour water, or tap a `"FOLLOW" → "FOLLOWING ✓"` UI button.
+- **Built-in HTML/SVG Hardware & Metaphors:** Analog O2 gauge needles (`needle()`), rainbow color-wheel fan fold-outs, `|<-- 30 CM -->| ` dimension lines, architectural SVG floorplans, wooden stacking cubes beside counters, pulsing organ vessels that dim on deprivation, POV eyelid close (`clip-path: inset(45% 0)`), and phone family-chat mockups.
+- **60 FPS Cloud Render:** Both benchmark channels run at **`60 fps`** so fast 250 ms whip-pans and falling pieces look silky-smooth (set default `fps: 60` on `.github/workflows/render-reel.yml`).
+

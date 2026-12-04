@@ -14,7 +14,7 @@ on:
       fps:
         description: "Render FPS"
         required: true
-        default: "30"
+        default: "60"
       strict_qc:
         description: "Fail workflow if qc_motion.py fails"
         type: boolean
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 30
     env:
       REEL_DIR: ${{ inputs.reel_dir || 'mm_reels/medusa_myth_v1' }}
-      FPS: ${{ inputs.fps || '30' }}
+      FPS: ${{ inputs.fps || '60' }}
 
     steps:
       - name: Checkout repo
