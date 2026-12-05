@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!-- Manjulika Dark History (47 s) — 60fps Paper Cutout Thriller (skill: meanwhile-mayank-style-reels) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0c0705; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0c0705; font-family: "Anton", sans-serif; }
+
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.cam { position: absolute; inset: 0; }
+.bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.ruled { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 40px, rgba(70,45,0,.07) 40px 41px); }
+.pw { position: absolute; filter: drop-shadow(0 22px 26px rgba(0,0,0,.5)) drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.pw img { display: block; width: 100%; height: auto; }
+
+/* ---------- Anton Titles ---------- */
+#titles { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
+.title { position: absolute; left: 97px; top: 272px; opacity: 0; }
+.l1 { font-size: 92px; letter-spacing: .015em; line-height: .95; color: #FCEEDA; white-space: nowrap;
+      text-shadow: 0 0 18px rgba(255,214,160,.55), 0 2px 6px rgba(0,0,0,.45); }
+.l2-mask { overflow: hidden; padding: 4px 40px 10px 0; margin-right: -40px; }
+.l2 { font-size: 140px; letter-spacing: .03em; line-height: .98; white-space: nowrap; color: transparent; opacity: 0;
+      -webkit-background-clip: text; background-clip: text; }
+.g-pink   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(253,98,114,.55)); }  .g-pink .l2   { background-image: linear-gradient(180deg,#FE949F 12%,#FD6272 88%); }
+.g-peach  { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(253,123,47,.5)); }   .g-peach .l2  { background-image: linear-gradient(180deg,#FEAC70 12%,#FD7B2F 88%); }
+.g-gold   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(252,190,81,.5)); }   .g-gold .l2   { background-image: linear-gradient(180deg,#FDDE99 12%,#FCBE51 88%); }
+.g-cyan   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(113,250,253,.45)); } .g-cyan .l2   { background-image: linear-gradient(180deg,#D4F9F9 12%,#71FAFD 88%); }
+
+/* ---------- Split-flap historical date plate ---------- */
+.date-plate { position: absolute; display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: #F3E6CC;
+              border: 3px solid #8A2B1E; outline: 2px solid #8A2B1E; outline-offset: -10px; border-radius: 10px;
+              box-shadow: 0 18px 30px rgba(0,0,0,.45); opacity: 0; }
+.d-badge { background: #C8202F; color: #FCEEDA; padding: 8px 18px; border-radius: 6px; font-size: 48px; letter-spacing: .04em; }
+.d-year  { background: #261B12; color: #F3E6CC; padding: 8px 20px; border-radius: 6px; font-size: 56px; letter-spacing: .06em; }
+
+/* ---------- Tear-split paper card ---------- */
+.tear-wrap { position: absolute; left: 210px; top: 1270px; width: 660px; height: 175px; opacity: 0; }
+.tear-half { position: absolute; top: 0; width: 340px; height: 175px; background: #F7EFE0;
+             border-radius: 6px; box-shadow: 0 20px 32px rgba(0,0,0,.48);
+             display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: bold; color: #2b1e12; font-size: 36px;
+             background-image: repeating-linear-gradient(180deg, transparent 0 36px, rgba(40,80,140,.14) 36px 38px); }
+.tear-left  { left: 0; clip-path: polygon(0 0, 95% 0, 100% 24%, 92% 48%, 99% 73%, 93% 100%, 0 100%); padding-right: 16px; }
+.tear-right { right: 0; clip-path: polygon(4% 0, 100% 0, 100% 100%, 3% 100%, 9% 73%, 2% 48%, 10% 24%); padding-left: 16px; color: #C8202F; }
+
+/* ---------- Evidence / Proof pills ---------- */
+.card { position: absolute; width: 660px; padding: 26px 32px; background: #F6EEDC; color: #2a1d12; opacity: 0;
+        font-family: Georgia, "Times New Roman", serif; box-shadow: 0 24px 40px rgba(0,0,0,.5); border-radius: 6px; }
+.card .src { font-size: 26px; letter-spacing: .08em; text-transform: uppercase; color: #8a2b1e; font-weight: bold; }
+.card .hl  { font-size: 34px; line-height: 1.25; margin-top: 8px; font-weight: bold; }
+.hl-wrap { position: relative; display: inline-block; }
+.hl-ink { position: absolute; left: -6px; right: -6px; top: 2px; bottom: 2px; background: rgba(255,214,10,.52); z-index: 0; border-radius: 4px; }
+.hl-txt { position: relative; z-index: 1; }
+.tag { position: absolute; padding: 10px 24px; background: #F6EEDC; border: 3px solid #2b1d10; border-radius: 10px;
+       font-family: Georgia, serif; font-size: 28px; font-weight: bold; opacity: 0; box-shadow: 0 12px 24px rgba(0,0,0,.4); }
+
+/* ---------- Crimson foreground wipe & vignette ---------- */
+#wipeCrimson { position: absolute; inset: -60px -160px; z-index: 75; opacity: 0; pointer-events: none;
+               background: linear-gradient(90deg, transparent 0%, #5e0814 20%, #8f0f24 55%, #300308 85%, transparent 100%); }
+#lampGlow { position: absolute; inset: 0; pointer-events: none; opacity: 0.45;
+            background: radial-gradient(circle at 50% 58%, rgba(255,140,40,.28), transparent 60%); }
+#vig { position: absolute; inset: 0; z-index: 70; pointer-events: none;
+       background: linear-gradient(180deg, rgba(14,7,2,.80) 0%, rgba(14,7,2,.54) 19%, rgba(0,0,0,0) 34%),
+                   radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 56%, rgba(0,0,0,.48) 100%); }
+#overlay { position: absolute; inset: 0; z-index: 90; pointer-events: none; }
+.grain { position: absolute; inset: 0; background: url("assets/img/grain.png"); opacity: .07; mix-blend-mode: overlay; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="47" data-width="1080" data-height="1920">
+
+<!-- ===== A 0.00–8.60: Haunted Midnight Corridor -> Padlock Drop -> Ghungroo -> Ghost Myth Tear ===== -->
+<div id="sA" class="scene">
+  <div class="cam" id="camA">
+    <img class="bg" src="assets/img/B3_haunted_hall_blue.jpg" alt="">
+    <div class="pw" id="lockA" style="left:360px; top:680px; width:360px;"><img src="assets/img/P6b_padlock_closed.png" alt=""></div>
+    <div class="pw" id="ghungA" style="left:290px; top:690px; width:500px; opacity:0;"><img src="assets/img/P4_ghungroo_anklets.png" alt=""></div>
+    <div class="tear-wrap" id="mythCardA">
+      <div class="tear-half tear-left" id="cardAL">GHOST STORY?</div>
+      <div class="tear-half tear-right" id="cardAR">99% WRONG ✗</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== B1 8.40–14.80: Mustard Exhibit -> 08 MAR 1921 Plate + Kerala Map + Alummoottil Meda Cutout ===== -->
+<div id="sB1" class="scene">
+  <div class="cam" id="camB1">
+    <img class="bg" src="assets/img/B1_mustard_paper.jpg" alt=""><div class="ruled"></div>
+    <div class="date-plate" id="datePlate" style="left:255px; top:590px;">
+      <div class="d-badge" id="dDay">08 MARCH</div>
+      <div class="d-year" id="dYear">1921</div>
+    </div>
+    <div class="pw" id="mapPlain" style="left:110px; top:840px; width:390px; opacity:0;"><img src="assets/img/P7a_india_map.png" alt=""></div>
+    <div class="pw" id="mapRed" style="left:110px; top:840px; width:390px; opacity:0;"><img src="assets/img/P7b_india_map_red.png" alt=""></div>
+    <div class="pw" id="mansionB1" style="left:450px; top:820px; width:540px;"><img src="assets/img/P1_kerala_mansion_cutout.png" alt=""></div>
+  </div>
+</div>
+
+<!-- ===== B2 14.50–21.50: Walnut Desk -> Carved Chest Opens + 5 Gold Coins Stack -> Nephews ❌ vs Wife/Kids ===== -->
+<div id="sB2" class="scene">
+  <div class="cam" id="camB2">
+    <img class="bg" src="assets/img/B4_walnut_desk.jpg" alt="">
+    <div class="pw" id="chestB2" style="left:100px; top:760px; width:540px;"><img src="assets/img/P2_wooden_chest_gold.png" alt=""></div>
+    <div class="pw coinB" id="coin0" style="left:670px; top:1120px; width:260px;"><img src="assets/img/P8_gold_coin.png" alt=""></div>
+    <div class="pw coinB" id="coin1" style="left:670px; top:1075px; width:260px;"><img src="assets/img/P8_gold_coin.png" alt=""></div>
+    <div class="pw coinB" id="coin2" style="left:670px; top:1030px; width:260px;"><img src="assets/img/P8_gold_coin.png" alt=""></div>
+    <div class="pw coinB" id="coin3" style="left:670px; top:985px; width:260px;"><img src="assets/img/P8_gold_coin.png" alt=""></div>
+    <div class="pw coinB" id="coin4" style="left:670px; top:940px; width:260px;"><img src="assets/img/P8_gold_coin.png" alt=""></div>
+    <div class="tag" id="tagNephew" style="left:120px; top:1330px; color:#C8202F;">BHATIJE (HEIRS) ✗</div>
+    <div class="tag" id="tagWife"   style="left:580px; top:1330px; color:#177A48;">BIWI &amp; BACHCHE ✓</div>
+  </div>
+</div>
+
+<!-- ===== C 21.25–30.80: Dark Kerala Teak Hall -> Oil Lamps Flicker -> Dagger Plunges + Crimson Slash + Shake ===== -->
+<div id="sC" class="scene">
+  <div class="cam" id="camC"><div class="shake" style="position:absolute; inset:0;">
+    <img class="bg" src="assets/img/B2_kerala_mansion_interior.jpg" alt="">
+    <div id="lampGlow"></div>
+    <div class="pw" id="daggerC" style="left:210px; top:660px; width:640px; opacity:0;"><img src="assets/img/P3_vintage_talwar_dagger.png" alt=""></div>
+    <svg style="position:absolute; inset:0; width:1080px; height:1920px; pointer-events:none;" viewBox="0 0 1080 1920">
+      <defs><filter id="slGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <path class="draw" id="slashPath" d="M 860 660 L 240 1320" fill="none" stroke="#E3243B" stroke-width="26" stroke-linecap="round" filter="url(#slGlow)"/>
+    </svg>
+  </div></div>
+</div>
+
+<!-- ===== D1 30.50–34.40: Locked Empty Corridor (Padlock Open -> Closed) -> Corner Peel ===== -->
+<div id="sD1" class="scene">
+  <div class="cam" id="camD1">
+    <img class="bg" src="assets/img/B3_haunted_hall_blue.jpg" alt="">
+    <div class="pw" id="lockOpenD"  style="left:360px; top:700px; width:360px;"><img src="assets/img/P6a_padlock_open.png" alt=""></div>
+    <div class="pw" id="lockCloseD" style="left:360px; top:700px; width:360px; opacity:0;"><img src="assets/img/P6b_padlock_closed.png" alt=""></div>
+  </div>
+</div>
+
+<!-- ===== D2 34.10–39.30: Mustard Exhibit -> Ghungroo + Cinema Card Highlight (1993 Manichitrathazhu) ===== -->
+<div id="sD2" class="scene">
+  <div class="cam" id="camD2">
+    <img class="bg" src="assets/img/B1_mustard_paper.jpg" alt=""><div class="ruled"></div>
+    <div class="pw" id="ghungD2" style="left:310px; top:620px; width:460px;"><img src="assets/img/P4_ghungroo_anklets.png" alt=""></div>
+    <div class="card" id="cinemaCard" style="left:210px; top:1150px;">
+      <div class="src">1993 CINEMA ADAPTATION</div>
+      <div class="hl"><span class="hl-wrap"><span class="hl-ink" id="hlCinema"></span><span class="hl-txt">Alummoottil Meda &rarr; Manichitrathazhu &rarr; Bhool Bhulaiyaa</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== E 39.00–47.00: Walnut Studio -> Split Porcelain/Crimson Mask (DID) + Final Proof Card ===== -->
+<div id="sE" class="scene">
+  <div class="cam" id="camE">
+    <img class="bg" src="assets/img/B4_walnut_desk.jpg" alt="">
+    <div class="pw" id="maskE" style="left:230px; top:590px; width:620px; opacity:0;"><img src="assets/img/P5_split_persona_mask.png" alt=""></div>
+    <div class="card" id="didCard" style="left:210px; top:1265px;">
+      <div class="src">HISTORICAL REALITY &bull; NO GHOST</div>
+      <div class="hl"><span class="hl-wrap"><span class="hl-ink" id="hlDID"></span><span class="hl-txt">1921 Murder + Dissociative Identity Disorder (DID)</span></span></div>
+    </div>
+  </div>
+</div>
+
+<div id="wipeCrimson"></div>
+<div id="vig" data-layout-allow-occlusion></div>
+
+<!-- ===== TITLES (fit_titles.py ALL FIT) ===== -->
+<div id="titles">
+  <div class="title" id="T1"><div class="l1">BHOOL BHULAIYAA</div><div class="l2-glow g-gold"><div class="l2-mask"><div class="l2">MANJULIKA</div></div></div></div>
+  <div class="title" id="T2"><div class="l1">99 PERCENT</div><div class="l2-glow g-pink"><div class="l2-mask"><div class="l2">NAHI JAANTE</div></div></div></div>
+  <div class="title" id="T3"><div class="l1">8 MARCH 1921</div><div class="l2-glow g-peach"><div class="l2-mask"><div class="l2">ALUMMOOTTIL</div></div></div></div>
+  <div class="title" id="T4"><div class="l1">MUKHIYA NE</div><div class="l2-glow g-gold"><div class="l2-mask"><div class="l2">DAULAT BAANTI</div></div></div></div>
+  <div class="title" id="T5"><div class="l1">21 SAAL KE</div><div class="l2-glow g-pink"><div class="l2-mask"><div class="l2">BHATIJE NE</div></div></div></div>
+  <div class="title" id="T6"><div class="l1">ISI SE BANI</div><div class="l2-glow g-cyan"><div class="l2-mask"><div class="l2" style="font-size:122px">BHOOL BHULAIYAA</div></div></div></div>
+  <div class="title" id="T7"><div class="l1">MANJULIKA NAHI</div><div class="l2-glow g-pink"><div class="l2-mask"><div class="l2">HATYA AUR DID</div></div></div></div>
+</div>
+
+<div id="overlay" data-layout-allow-occlusion><div class="grain"></div></div>
+
+<!-- ===== AUDIO (Viraj 46.60s + Tactile SFX) ===== -->
+<audio id="vo"  src="assets/audio/voiceover.mp3"    data-start="0"     data-duration="46.60" data-volume="1.0"></audio>
+<audio id="x01" src="assets/audio/boom_low.mp3"     data-start="0.20"  data-duration="0.9"   data-volume="0.20"></audio>
+<audio id="x02" src="assets/audio/swoosh_light.mp3" data-start="5.20"  data-duration="0.6"   data-volume="0.15"></audio>
+<audio id="x03" src="assets/audio/whoosh_soft.mp3"  data-start="8.35"  data-duration="0.6"   data-volume="0.16"></audio>
+<audio id="x04" src="assets/audio/metal_click.mp3"  data-start="9.05"  data-duration="0.4"   data-volume="0.16"></audio>
+<audio id="x05" src="assets/audio/metal_click.mp3"  data-start="16.00" data-duration="0.4"   data-volume="0.15"></audio>
+<audio id="x06" src="assets/audio/metal_click.mp3"  data-start="16.40" data-duration="0.4"   data-volume="0.15"></audio>
+<audio id="x07" src="assets/audio/whoosh_riser.mp3" data-start="21.10" data-duration="0.8"   data-volume="0.16"></audio>
+<audio id="x08" src="assets/audio/boom_impact.mp3"  data-start="25.60" data-duration="1.0"   data-volume="0.22"></audio>
+<audio id="x09" src="assets/audio/metal_click.mp3"  data-start="32.20" data-duration="0.4"   data-volume="0.18"></audio>
+<audio id="x10" src="assets/audio/swoosh_light.mp3" data-start="34.10" data-duration="0.6"   data-volume="0.15"></audio>
+<audio id="x11" src="assets/audio/riser_clean.mp3"  data-start="38.80" data-media-start="1.3" data-duration="1.2" data-volume="0.15"></audio>
+<audio id="x12" src="assets/audio/ding_bell.mp3"    data-start="42.50" data-duration="0.8"   data-volume="0.14"></audio>
+
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const END = 47;
+
+document.querySelectorAll(".draw").forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.opacity = 0; });
+
+const tl = gsap.timeline({ paused: true });
+let seed = 1921; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+function show(sel, t0, t1) { tl.set(sel, { opacity: 1 }, t0); if (t1 != null) tl.set(sel, { opacity: 0 }, t1); }
+function drop(sel, t, rot, dur) {
+  dur = dur || 0.44;
+  tl.fromTo(sel, { y: -2300, rotation: rot, transformOrigin: "50% 50%" }, { y: 0, rotation: 0, duration: dur, ease: "power4.in" }, t);
+  tl.fromTo(sel + " img", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: dur, ease: "power4.in" }, t);
+  tl.fromTo(sel, { scaleY: 0.88, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.14, ease: "power2.out" }, t + dur);
+}
+function draw(sel, t, dur, ease) { tl.set(sel, { opacity: 1 }, t); tl.to(sel, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut" }, t); }
+function title(id, tIn, tL2, tOut) {
+  tl.set(id, { opacity: 1 }, tIn);
+  tl.from(id + " .l1", { opacity: 0, y: 8, duration: 0.20, ease: "power2.out" }, tIn);
+  tl.fromTo(id + " .l2", { yPercent: 140, opacity: 0, filter: "blur(8px)" }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" }, tL2);
+  if (tOut) tl.to(id, { opacity: 0, duration: 0.14 }, tOut);
+}
+const FOCUS = [540, 1180];
+function camFrame(cam, x, y, s) {
+  const el = document.querySelector(cam), W = el.offsetWidth || 1080, H = el.offsetHeight || 1920;
+  return { x: Math.min(0, Math.max(1080 - W * s, FOCUS[0] - x * s)), y: Math.min(0, Math.max(1920 - H * s, FOCUS[1] - y * s)), scale: s };
+}
+function look(cam, t, x, y, s, dur, ease) {
+  tl.set(cam, { transformOrigin: "0px 0px" }, 0);
+  tl.to(cam, { ...camFrame(cam, x, y, s), duration: dur || 0.001, ease: ease || "power3.inOut" }, t);
+}
+function whipBlur(cam, t, x, y, s, dur) {
+  dur = dur || 0.30;
+  look(cam, t, x, y, s, dur, "power3.inOut");
+  tl.to(cam, { filter: "blur(12px)", duration: dur * 0.45, ease: "power2.in" }, t);
+  tl.to(cam, { filter: "blur(0px)", duration: dur * 0.55, ease: "power2.out" }, t + dur * 0.45);
+}
+function cornerPeel(outSel, inSel, t, dur) {
+  dur = dur || 0.42;
+  tl.set(inSel, { opacity: 1 }, t);
+  tl.fromTo(outSel, { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
+    { clipPath: "polygon(0 0, 0 0, 0 0, 0 0)", duration: dur, ease: "power2.inOut", immediateRender: false }, t);
+  tl.set(outSel, { opacity: 0 }, t + dur + 0.02);
+}
+function tearSplit(lSel, rSel, t, dur) {
+  dur = dur || 0.25;
+  tl.to(lSel, { x: -46, y: 12, rotation: -8, duration: dur, ease: "back.out(1.7)" }, t);
+  tl.to(rSel, { x: 46, y: 16, rotation: 8, duration: dur, ease: "back.out(1.7)" }, t);
+}
+function fgWipe(sel, t, dur) {
+  tl.fromTo(sel, { x: 1250, opacity: 1, filter: "blur(20px)" }, { x: -1250, opacity: 1, filter: "blur(20px)", duration: dur || 0.26, ease: "power1.inOut", immediateRender: false }, t);
+  tl.set(sel, { opacity: 0 }, t + (dur || 0.26));
+}
+function shake(cam, t, px, dur) {
+  const n = 7, d = (dur || 0.28) / n, k = cam + " > .shake";
+  for (let i = 0; i < n; i++) tl.to(k, { x: (rnd() - 0.5) * 2 * px * (1 - i / n), y: (rnd() - 0.5) * 2 * px * (1 - i / n), duration: d, ease: "none" }, t + i * d);
+  tl.to(k, { x: 0, y: 0, duration: d, ease: "power2.out" }, t + n * d);
+}
+function breathe(sel, t0, t1, amt) {
+  const a = amt || 0.025, rep = Math.max(1, Math.floor((t1 - t0) / 1.0));
+  tl.fromTo(sel, { scale: 1 }, { scale: 1 + a, duration: 1.0, repeat: rep, yoyo: true, ease: "sine.inOut", immediateRender: false }, t0);
+}
+function highlightDraw(sel, t, dur) {
+  tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur || 0.55, ease: "power2.out", immediateRender: false }, t);
+}
+
+/* ===== SCENE A (0.00–8.60 s): Corridor -> Padlock Drop -> Ghungroo -> Ghost Myth Tear ===== */
+show("#sA", 0, 8.65);
+tl.set("#camA", { transformOrigin: "0px 0px" }, 0);
+tl.fromTo("#camA", camFrame("#camA", 540, 1140, 1.0), { ...camFrame("#camA", 540, 1080, 1.14), duration: 8.2, ease: "none", immediateRender: false }, 0);
+drop("#lockA", 0.05, -8, 0.40);
+tl.to("#lockA", { opacity: 0, scale: 0.7, duration: 0.25 }, 3.15);
+tl.fromTo("#ghungA", { scale: 0.45, opacity: 0, y: 120 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, 3.25);
+breathe("#ghungA", 3.70, 8.30, 0.03);
+tl.fromTo("#mythCardA", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out", immediateRender: false }, 4.30);
+tearSplit("#cardAL", "#cardAR", 5.40, 0.25);
+whipBlur("#camA", 8.30, 1200, 1080, 1.20, 0.30);
+
+/* ===== SCENE B1 (8.45–14.80 s): 08 MARCH 1921 + India/Kerala Map + Alummoottil Mansion ===== */
+show("#sB1", 8.45, 14.90);
+tl.set("#camB1", { transformOrigin: "0px 0px" }, 8.45);
+tl.fromTo("#camB1", camFrame("#camB1", 540, 1120, 1.0), { ...camFrame("#camB1", 540, 1040, 1.12), duration: 5.9, ease: "none", immediateRender: false }, 8.45);
+tl.fromTo("#datePlate", { y: -120, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.40, ease: "back.out(1.6)", immediateRender: false }, 8.85);
+tl.fromTo("#mapPlain", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, 9.50);
+tl.fromTo("#mapRed", { opacity: 0, clipPath: "circle(0% at 36% 88%)" }, { opacity: 1, clipPath: "circle(150% at 36% 88%)", duration: 0.65, ease: "power2.out", immediateRender: false }, 10.25);
+drop("#mansionB1", 11.15, 6, 0.45);
+breathe("#mansionB1", 11.70, 14.40, 0.02);
+cornerPeel("#sB1", "#sB2", 14.45, 0.42);
+
+/* ===== SCENE B2 (14.45–21.50 s): Walnut Chest Opens + 5 Gold Coins Stack + Heirs Conflict ===== */
+show("#sB2", 14.45, 21.55);
+tl.set("#camB2", { transformOrigin: "0px 0px" }, 14.45);
+tl.fromTo("#camB2", camFrame("#camB2", 540, 1120, 1.0), { ...camFrame("#camB2", 540, 1060, 1.10), duration: 6.5, ease: "none", immediateRender: false }, 14.45);
+drop("#chestB2", 14.65, -5, 0.42);
+breathe("#chestB2", 15.20, 21.00, 0.02);
+document.querySelectorAll(".coinB").forEach((c, i) => drop("#" + c.id, 15.55 + i * 0.22, (i % 2 ? 12 : -12), 0.32));
+tl.fromTo("#tagNephew", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2)", immediateRender: false }, 17.10);
+tl.fromTo("#tagWife",   { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2)", immediateRender: false }, 18.60);
+fgWipe("#wipeCrimson", 21.15, 0.28);
+
+/* ===== SCENE C (21.25–30.80 s): Dark Kerala Teak Hall -> Oil Lamps Glow -> Talwar Plunge + Shake ===== */
+show("#sC", 21.25, 30.85);
+tl.set("#camC", { transformOrigin: "0px 0px" }, 21.25);
+tl.fromTo("#camC", camFrame("#camC", 540, 1120, 1.0), { ...camFrame("#camC", 540, 1020, 1.24), duration: 8.8, ease: "none", immediateRender: false }, 21.25);
+breathe("#lampGlow", 21.30, 30.50, 0.08);
+tl.fromTo("#daggerC", { x: 650, y: -950, rotation: 35, opacity: 1, transformOrigin: "50% 50%" },
+  { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.42, ease: "power4.in", immediateRender: false }, 25.25);
+shake("#camC", 25.67, 18, 0.32);
+draw("#slashPath", 25.72, 0.25);
+breathe("#daggerC", 26.10, 30.30, 0.02);
+whipBlur("#camC", 30.40, 1200, 1020, 1.26, 0.32);
+
+/* ===== SCENE D1 (30.55–34.40 s) -> D2 (34.10–39.30 s): Empty Locked Hall -> Cinema Highlight ===== */
+show("#sD1", 30.55, 34.45);
+tl.set("#camD1", { transformOrigin: "0px 0px" }, 30.55);
+tl.fromTo("#camD1", camFrame("#camD1", 540, 1120, 1.02), { ...camFrame("#camD1", 540, 1080, 1.12), duration: 3.6, ease: "none", immediateRender: false }, 30.55);
+tl.set("#lockOpenD", { opacity: 1 }, 30.60);
+tl.to("#lockOpenD", { opacity: 0, duration: 0.12 }, 32.15);
+tl.to("#lockCloseD", { opacity: 1, duration: 0.12 }, 32.15);
+cornerPeel("#sD1", "#sD2", 34.10, 0.42);
+
+show("#sD2", 34.10, 39.35);
+tl.set("#camD2", { transformOrigin: "0px 0px" }, 34.10);
+tl.fromTo("#camD2", camFrame("#camD2", 540, 1120, 1.0), { ...camFrame("#camD2", 540, 1080, 1.10), duration: 4.8, ease: "none", immediateRender: false }, 34.10);
+breathe("#ghungD2", 34.20, 38.90, 0.03);
+tl.fromTo("#cinemaCard", { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out", immediateRender: false }, 34.80);
+highlightDraw("#hlCinema", 35.60, 0.65);
+fgWipe("#wipeCrimson", 38.90, 0.28);
+
+/* ===== SCENE E (39.00–47.00 s): Split Mask (DID) + Final Fact Card ===== */
+show("#sE", 39.00, null);
+tl.set("#camE", { transformOrigin: "0px 0px" }, 39.00);
+tl.fromTo("#camE", camFrame("#camE", 540, 1140, 1.02), { ...camFrame("#camE", 540, 1060, 1.14), duration: 7.9, ease: "none", immediateRender: false }, 39.00);
+tl.fromTo("#maskE", { scale: 0.48, y: 180, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.4)", immediateRender: false }, 39.25);
+breathe("#maskE", 39.85, 47.00, 0.025);
+tl.fromTo("#didCard", { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "expo.out", immediateRender: false }, 42.20);
+highlightDraw("#hlDID", 42.80, 0.65);
+
+/* ===== ANTON TITLES ===== */
+title("#T1", 0.20, 1.30, 4.10);
+title("#T2", 4.30, 5.45, 8.20);
+title("#T3", 8.70, 10.60, 14.30);
+title("#T4", 14.70, 16.50, 21.00);
+title("#T5", 21.55, 24.40, 30.25);
+title("#T6", 30.80, 35.20, 38.80);
+title("#T7", 39.30, 42.60, null);
+
+tl.set({}, {}, END);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
